@@ -1,418 +1,376 @@
-<p align="center">
-  <img src="https://em-content.zobj.net/source/apple/391/rock_1faa8.png" width="120" />
-</p>
+<div align="center">
 
-<h1 align="center">caveman</h1>
+## 新：Caveman Code。免费。
 
-<p align="center">
-  <strong>why use many token when few do trick</strong>
-</p>
+**在 Terminal-Bench 4 上，每个已解决任务比 Codex 便宜 21%。** 两边使用同一个模型。
 
-<p align="center">
-  <a href="https://github.com/JuliusBrussee/caveman/stargazers"><img src="https://img.shields.io/github/stars/JuliusBrussee/caveman?style=flat&color=yellow" alt="Stars"></a>
-  <a href="https://github.com/JuliusBrussee/caveman/commits/main"><img src="https://img.shields.io/github/last-commit/JuliusBrussee/caveman?style=flat" alt="Last Commit"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/JuliusBrussee/caveman?style=flat" alt="License"></a>
-</p>
+<table>
+<tr>
+<td align="center"><h3>便宜 21%</h3>比 Codex<br><sub>Terminal-Bench 4，按已解决任务计，GPT-6.1 Sol：$1.21 对 $1.52，双方都解出 192 次运行中的 90 次</sub></td>
+<td align="center"><h3>水平相当</h3>与 Claude Code 在噪声范围内持平<br><sub>Terminal-Bench 4，Opus 5.5：解出 180 次中的 97 次 对 177 次中的 83 次；每个已解决任务 $5.19 对 $6.04，95% 区间 0.70x 到 1.02x</sub></td>
+</tr>
+</table>
 
-<p align="center">
-  <a href="#before--after">使用前后对比</a> •
-  <a href="#install">安装</a> •
-  <a href="#intensity-levels">强度级别</a> •
-  <a href="#caveman-skills">技能</a> •
-  <a href="#benchmarks">基准测试</a> •
-  <a href="#evals">评估</a>
-</p>
+<sub>测量的是构建版，基准设置全开，不是已发布的应用：应用发布的是同一套 harness，只关掉三个仅用于基准的设置。两边使用同一个模型：GPT-6.1 Sol 对 Codex，Opus 5.5 对 Claude Code。我们自己的运行，2026 年 11 月，按标价计算。<a href="https://caveman.so/code#benchmarks">我们如何测量</a></sub>
+
+每个编码智能体，一个窗口。免费，用你已有的订阅和密钥。
+
+**[下载 Mac 版 Caveman Code](https://caveman.so/download) · [阅读发布文章](https://caveman.so/news/introducing-caveman-code)**
 
 ---
 
-> **汉化说明**：本文档汉化自 [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) 原始英文 README。
+<p align="center">🪨</p>
 
-一个 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 技能/插件和 Codex 插件，让智能体像原始人一样说话——在保持完全技术准确性的同时，减少 **约 75% 的输出 token**。现在支持 [文言文模式](#文言文-wenyan-mode)、[简洁提交](#caveman-commit)、[单行代码审查](#caveman-review)，以及一个每会话可减少 **约 46% 输入 token** 的[压缩工具](#caveman-compress)。
+# why many token when few do trick
 
-基于一个广为流传的观察：原始人语言能显著减少 LLM 的 token 使用量，且不丢失技术内容。所以我们将其改为一行安装。
+**Caveman 让 AI 智能体说得更少、读得更少。代码保持精确。大脑依然强大。**
 
-## 使用前后对比
+<a href="https://github.com/JuliusBrussee/caveman/stargazers"><img src="https://img.shields.io/github/stars/JuliusBrussee/caveman?style=flat-square&color=F0A63C&label=stars" alt="GitHub stars"></a>
+<a href="https://www.npmjs.com/package/@caveman-ai/cli"><img src="https://img.shields.io/npm/dm/@caveman-ai/cli?style=flat-square&color=F0A63C&label=cli%20downloads" alt="npm downloads"></a>
+<a href="https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md"><img src="https://img.shields.io/badge/works_with-30%2B_agents-orange?style=flat-square" alt="30+ agents"></a>
+<a href="#许可证"><img src="https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square" alt="License"></a>
 
 <table>
 <tr>
-<td width="50%">
+<td align="center" width="25%"><h3>减少 33.2%</h3>输入 token，整个会话<br><sub><a href="#read-less减少-332-输入-token">6 个合成大工具输出任务，18 对</a>，2026 年 8 月引擎，18/18 答案正确</sub></td>
+<td align="center" width="25%"><h3>0.46×</h3>Opus 在 xhigh 下的成本，使用 Auto<br><sub><a href="#auto成本为-opus-xhigh-的-046x过渡期">85 个编码任务</a>，过渡期，分数差 ±7 分，未解决</sub></td>
+<td align="center" width="25%"><h3>397 → 76</h3>一次测试运行的 token<br><sub><a href="#blocks代码模式脚本只写一次">Blocks</a> 对 <code>| tail -20</code></sub></td>
+<td align="center" width="25%"><h3>便宜 1.4 到 2.4×</h3>使用 caveman 风格输出<br><sub><a href="https://arxiv.org/abs/2606.24083">Adobe Research</a>，八个模型</sub></td>
+</tr>
+</table>
 
-### 🗣️ 普通 Claude (69 tokens)
+被 **[Adobe Research](https://arxiv.org/abs/2606.24083)** 引用 · 被 **[JetBrains](https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/)** A/B 测试 · 被 **[Elasticsearch Labs](https://www.elastic.co/search-labs/blog/elastic-caveman-ai-token-reduction)** 为 Elasticsearch 重制<br>
+**[Hacker News](https://news.ycombinator.com/item?id=47647455)** 第 **1** 名 · GitHub Trending 第 **1** 名 · *"这不可能真的有用。"* [ThePrimeagen](https://www.youtube.com/watch?v=L29q2LRiMRc)
 
-> "The reason your React component is re-rendering is likely because you're creating a new object reference on each render cycle. When you pass an inline object as a prop, React's shallow comparison sees it as a different object every time, which triggers a re-render. I'd recommend using useMemo to memoize the object."
+**[安装](#安装) · [六块石头](#六块石头一次安装) · [证据](#证据) · [少说](#少说caveman-的声音) · [少读](#read-less减少-332-输入-token) · [Auto](#auto成本为-opus-xhigh-的-046x过渡期) · [Blocks](#blocks代码模式脚本只写一次) · [命令](#命令) · [Caveman Cloud](#caveman-cloud)**
 
-</td>
-<td width="50%">
+</div>
 
-### 🪨 原始人 Claude (19 tokens)
+---
 
-> "New object ref each render. Inline object prop = new ref = re-render. Wrap in `useMemo`."
+> **汉化说明**：本文档汉化自 [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) 原始英文 README（v4.2.0）。所有数字、链接与命令均与上游保持一致。
 
-</td>
+<table>
+<tr>
+<th width="50%">普通智能体 · 63 token</th>
+<th width="50%">🪨 Caveman 智能体 · 20 token</th>
 </tr>
 <tr>
-<td>
+<td valign="top">
 
-### 🗣️ 普通 Claude
-
-> "Sure! I'd be happy to help you with that. The issue you're experiencing is most likely caused by your authentication middleware not properly validating the token expiry. Let me take a look and suggest a fix."
+> The reason your React component is re-rendering is likely because you're creating a new object reference on each render cycle. When you pass an inline object as a prop, React's shallow comparison sees it as a different object every time, which triggers a re-render. I'd recommend using useMemo to memoize the object.
 
 </td>
-<td>
+<td valign="top">
 
-### 🪨 原始人 Claude
-
-> "Bug in auth middleware. Token expiry check use `<` not `<=`. Fix:"
+> New object ref each render, so React re-renders. Wrap the prop in `useMemo`.
 
 </td>
 </tr>
 </table>
 
-**相同的修复。减少 75% 的文字。大脑依然强大。**
+**相同的修复。63 token 变成 20。大脑依然强大。**
 
-**选择你的原始程度：**
+选择你的石头：
 
-<table>
-<tr>
-<td width="25%">
+| 技能 | 相同答案 | Token |
+|---|---|---:|
+| `/caveman` | New object ref each render, so React re-renders. Wrap the prop in `useMemo`. | 20 |
+| `/ultracave` | Inline object prop, new ref, re-render. `useMemo`. | 14 |
+| `/megacave` | 新參照致重繪。`useMemo`。 | 13 |
 
-#### 🪶 轻量级
-
-> "Your component re-renders because you create a new object reference each render. Inline object props fail shallow comparison every time. Wrap it in `useMemo`."
-
-</td>
-<td width="25%">
-
-#### 🪨 完整
-
-> "New object ref each render. Inline object prop = new ref = re-render. Wrap in `useMemo`."
-
-</td>
-<td width="25%">
-
-#### 🔥 极限
-
-> "Inline obj prop → new ref → re-render. `useMemo`."
-
-</td>
-<td width="25%">
-
-#### 📜 文言文
-
-> "物出新參照，致重繪。useMemo Wrap之。"
-
-</td>
-</tr>
-</table>
-
-**相同的答案。你决定说多少字。**
-
-```
-┌─────────────────────────────────────┐
-│  节省 TOKEN          ████████ 75% │
-│  技术准确性          ████████ 100%│
-│  速度提升            ████████ ~3x │
-│  氛围                ████████ OOG │
-└─────────────────────────────────────┘
-```
-
-- **更快响应** — 需要生成的 token 更少 = 速度起飞
-- **更易阅读** — 没有文字墙，只有答案
-- **相同准确性** — 保留所有技术信息，只删除废话（[科学证明如此](https://arxiv.org/abs/2604.00025)）
-- **省钱** — ~71% 更少的输出 token = 更低成本
-- **有趣** — 每次代码审查都变成喜剧
+<sub>Token 计数：tiktoken o200k。</sub>
 
 ## 安装
 
-选择你的智能体。一条命令。完成。
-
-| 智能体 | 安装 |
-|-------|---------|
-| **Claude Code** | `claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman` |
-| **Codex** | 克隆仓库 → `/plugins` → 搜索 "Caveman" → 安装 |
-| **Gemini CLI** | `gemini extensions install https://github.com/JuliusBrussee/caveman` |
-| **Cursor** | `npx skills add JuliusBrussee/caveman -a cursor` |
-| **Windsurf** | `npx skills add JuliusBrussee/caveman -a windsurf` |
-| **Copilot** | `npx skills add JuliusBrussee/caveman -a github-copilot` |
-| **Cline** | `npx skills add JuliusBrussee/caveman -a cline` |
-| **其他** | `npx skills add JuliusBrussee/caveman` |
-
-安装一次。之后在该安装目标的每个会话中使用。一块石头。就这样。
-
-### 你将获得
-
-Claude Code、Gemini CLI 和下方的仓库本地 Codex 设置内置了自动激活功能。`npx skills add` 为其他智能体安装技能，但**不会**安装仓库规则/指令文件，因此除非你添加下面的常驻片段，否则 Caveman 不会在那里自动启动。
-
-| 功能 | Claude Code | Codex | Gemini CLI | Cursor | Windsurf | Cline | Copilot |
-|---------|:-----------:|:-----:|:----------:|:------:|:--------:|:-----:|:-------:|
-| Caveman 模式 | Y | Y | Y | Y | Y | Y | Y |
-| 每会话自动激活 | Y | Y¹ | Y | —² | —² | —² | —² |
-| `/caveman` 命令 | Y | Y¹ | Y | — | — | — | — |
-| 模式切换（lite/full/ultra） | Y | Y¹ | Y | Y³ | Y³ | — | — |
-| 状态栏徽章 | Y⁴ | — | — | — | — | — | — |
-| caveman-commit | Y | — | Y | Y | Y | Y | Y |
-| caveman-review | Y | — | Y | Y | Y | Y | Y |
-| caveman-compress | Y | Y | Y | Y | Y | Y | Y |
-| caveman-help | Y | — | Y | Y | Y | Y | Y |
-
-> [!NOTE]
-> 自动激活在不同智能体中的工作方式不同：Claude Code 使用 SessionStart hooks，此仓库的 Codex 自用设置使用 `.codex/hooks.json`，Gemini 使用上下文文件。Cursor/Windsurf/Cline/Copilot 可以设置为常驻，但 `npx skills add` 仅安装技能，不安装仓库规则/指令文件。
->
-> ¹ Codex 使用 `$caveman` 语法，而不是 `/caveman`。此仓库附带 `.codex/hooks.json`，因此在此仓库内运行 Codex 时 caveman 会自动启动。已安装的插件本身提供 `$caveman`；如果你想在其他仓库中也实现常驻行为，请将相同的 hook 复制到那里。caveman-commit 和 caveman-review 不在 Codex 插件包中 — 直接使用 SKILL.md 文件。
-> ² 如果需要会话开始时激活，请将下面的"想要常驻？"片段添加到这些智能体的系统提示词或规则文件中。
-> ³ Cursor 和 Windsurf 接收包含所有强度级别的完整 SKILL.md。模式切换通过技能按需工作；没有斜杠命令。
-> ⁴ 在 Claude Code 中可用，但插件安装仅提示设置。当没有自定义 `statusLine` 时，独立的 `install.sh` / `install.ps1` 会自动配置它。
-
-<details>
-<summary><strong>Claude Code — 完整详情</strong></summary>
-
-插件安装为你提供技能 + 自动加载 hooks。如果没有配置自定义 `statusLine`，Caveman 会提示 Claude 在首次会话时提供徽章设置。
-
 ```bash
-claude plugin marketplace add JuliusBrussee/caveman
-claude plugin install caveman@caveman
+npx @caveman-ai/cli@latest
 ```
 
-**独立 hooks（不使用插件）：** 如果你不想使用插件系统：
-```bash
-# macOS / Linux / WSL
-bash <(curl -s https://raw.githubusercontent.com/JuliusBrussee/caveman/main/hooks/install.sh)
+一条命令。Mac、Linux、Windows。Caveman 找到你的智能体和登录信息，展示它要改什么。按回车。完成。需要 Node.js 22.13+。
 
-# Windows (PowerShell)
-irm https://raw.githubusercontent.com/JuliusBrussee/caveman/main/hooks/install.ps1 | iex
-```
+之后，直接运行 `claude` 就保持 caveman 化。Codex、Gemini CLI、OpenCode 以及 [30+ 其他智能体](https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md) 也一样。它在你自己的机器上运行，用你的密钥和你的 Claude Pro/Max 登录。一块石头。就这样。
 
-或者从本地克隆：`bash hooks/install.sh` / `powershell -File hooks\install.ps1`
+<sub>4.0 之前装过 caveman？请加上 <code>@latest</code>，否则机器上的旧副本会生效。已经设置好了？<code>caveman setup</code> 会重新打开设置界面。只想要更短的回答？<a href="#少说caveman-的声音">只装技能</a>。</sub>
 
-卸载：`bash hooks/uninstall.sh` 或 `powershell -File hooks\uninstall.ps1`
+## 六块石头，一次安装
 
-**状态栏徽章：** 在你的 Claude Code 状态栏中显示 `[CAVEMAN]`、`[CAVEMAN:ULTRA]` 等。
+4.0 新变化：caveman 分成六部分。安装后全部开启。每一块都有自己的开关。
 
-- **插件安装：** 如果你还没有自定义 `statusLine`，Claude 应该会在首次会话时提供配置选项
-- **独立安装：** 除非你已有自定义状态栏，否则由 `install.sh` / `install.ps1` 自动配置
-- **自定义状态栏：** 安装程序会保留你现有的状态栏。查看 [`hooks/README.md`](https://github.com/JuliusBrussee/caveman/blob/main/hooks/README.md) 获取合并片段
+| 石头 | 做什么 | 实测 |
+|---|---|---|
+| **[少说](#少说caveman-的声音)** | 智能体回答短。代码保持精确 | 比 "Answer concisely." 短 3%（ultracave 35%），n=10 |
+| **[少读](#read-less减少-332-输入-token)** | 日志、JSON、CSV、测试输出在模型读之前先缩小 | 每会话输入 token **减少 33.2%**（6 个合成大工具输出任务，18 对，2026 年 8 月引擎） |
+| **[Auto](#auto成本为-opus-xhigh-的-046x过渡期)** · 新 | 为每个请求选择模型和思考强度 | 过渡期运行中为 Opus 在 xhigh 下成本的 0.46×（85 个任务）；质量差距未解决 |
+| **[Blocks](#blocks代码模式脚本只写一次)** · 新 | 代码模式：智能体保留它写的脚本并再次运行 | 一次测试运行 **397 → 76** token |
+| **[浪费修复](#更小的石头)** | 找出你的 token 去了哪里并修复。新增：你暂停时保持提示缓存温热 | 尚未测量 |
+| **[Browse](#更小的石头)** | 网页以压缩形式返回 | 整页比 Playwright 小 14.9%；在一个 200 行表格上，带查询时 121 对 15,704 token |
 
-</details>
+`caveman status` 显示开了什么。`caveman off browse` 关掉一个。只有 Auto 需要账户，而且免费。[4.0.0 发布说明](https://github.com/JuliusBrussee/caveman/releases/tag/v4.0.0)
 
-<details>
-<summary><strong>Codex — 完整详情</strong></summary>
+## 证据
 
-**macOS / Linux:**
-1. 克隆仓库 → 在仓库目录中打开 Codex → `/plugins` → 搜索 "Caveman" → 安装
-2. 仓库本地自动启动已通过 `.codex/hooks.json` + `.codex/config.toml` 配置
+先看外部实验室。我们自己的结果附在下面每块石头里。没有向上取整。红色的行保持红色。
 
-**Windows:**
-1. 首先启用符号链接：`git config --global core.symlinks true`（需要开发者模式或管理员权限）
-2. 克隆仓库 → 打开 VS Code → Codex 设置 → 插件 → 在本地市场下找到 "Caveman" → 安装 → 重新加载窗口
-3. Codex hooks 目前在 Windows 上被禁用，因此使用 `$caveman` 手动启动
+| 谁 | 设置 | 结果 |
+|---|---|---|
+| **[Adobe Research](https://arxiv.org/abs/2606.24083)**，CAVEWOMAN 论文（引用本仓库） | Caveman 风格输出，八个模型，五个数据集 | **每个模型成本降低 1.4 到 2.4×，最高 3×** |
+| **[Elastic](https://www.elastic.co/search-labs/blog/elastic-caveman-ai-token-reduction)**，Elasticsearch Labs | 为 Elasticsearch 重制的 caveman 模式，八个实时 MCP 场景 | **响应 token 减少 63.6%。** *"零信息损失。"* |
+| **[JetBrains](https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/)** | 86 个真实编码任务，配对 A/B | **无可测量的质量损失**（p = 0.82）。输出 token 减少 8.5% |
 
-此仓库还附带 `.codex/hooks.json` 并在 `.codex/config.toml` 中启用 hooks，因此在 macOS/Linux 上在此仓库内运行 Codex 时 caveman 会自动激活。已安装的插件为你提供 `$caveman`；如果你想在其他仓库中也实现常驻行为，请将相同的 `SessionStart` hook 复制到那里并启用：
+两个发现塑造了 caveman。Adobe：把*你的*提示词 caveman 化会让回答变差，所以 caveman 从不碰你的提示词。JetBrains：智能体会话大部分是代码和工具调用，声音不会碰它们。所以 caveman 长出新的石头，缩小智能体*读到*的东西和它*运行*的东西。
 
-```toml
-[features]
-codex_hooks = true
-```
+## 少说：caveman 的声音
 
-</details>
+**是一种声音，不是破碎的语法。每条回复都遵循同一结构。**
 
-<details>
-<summary><strong>Gemini CLI — 完整详情</strong></summary>
+| 规则 | 含义 |
+|---|---|
+| **先给答案** | `[东西] [动作] [原因]. [下一步].` 不打招呼，不说 "let me"，不复述 |
+| **一句一个意思** | 基于 [ASD-STE100](https://www.asd-ste100.org/)，飞机维修手册的受控英语：最多 20 词，主动语态，一物一词 |
+| **意思从不丢** | 冠词可以删。*not*、*never*、*no*、*only* 永不删。数字和单位保持精确 |
+| **载荷原样** | 代码、命令、路径、错误信息逐字符不动 |
+| **不演戏** | 没有 "me think"。工具调用之间不闲聊。caveman 说法不更短，普通说法胜出 |
+| **知道何时停** | 安全警告、不可逆操作、困惑的用户，用完整句子。然后恢复咕哝 |
+| **你的提示词归你** | 永不改写。[研究说那样会反效果](#证据) |
 
-```bash
-gemini extensions install https://github.com/JuliusBrussee/caveman
-```
+示例运行，n=10，不是承诺。十个开发问题，claude-opus-5-5：
 
-更新：`gemini extensions update caveman` · 卸载：`gemini extensions uninstall caveman`
+| 指令 | 输出 token |
+|---|---:|
+| 无 | 6,983 |
+| `Answer concisely.` | 4,334 |
+| `/caveman` | 4,119 |
+| `/ultracave` | **2,693** |
 
-通过 `GEMINI.md` 上下文文件自动激活。还附带自定义 Gemini 命令：
-- `/caveman` — 切换强度级别（lite/full/ultra/wenyan）
-- `/caveman-commit` — 生成简洁的提交消息
-- `/caveman-review` — 单行代码审查
-
-</details>
-
-<details>
-<summary><strong>Cursor / Windsurf / Cline / Copilot — 完整详情</strong></summary>
-
-`npx skills add` 仅安装技能文件 — 它**不会**安装智能体的规则/指令文件，因此 caveman 不会自动启动。要实现常驻，请将下面的"想要常驻？"片段添加到你的智能体规则或系统提示词中。
-
-| 智能体 | 命令 | 未安装文件 | 模式切换 | 常驻位置 |
-|-------|---------|--------------|:--------------:|--------------------|
-| Cursor | `npx skills add JuliusBrussee/caveman -a cursor` | `.cursor/rules/caveman.mdc` | Y | Cursor 规则 |
-| Windsurf | `npx skills add JuliusBrussee/caveman -a windsurf` | `.windsurf/rules/caveman.md` | Y | Windsurf 规则 |
-| Cline | `npx skills add JuliusBrussee/caveman -a cline` | `.clinerules/caveman.md` | — | Cline 规则或系统提示词 |
-| Copilot | `npx skills add JuliusBrussee/caveman -a github-copilot` | `.github/copilot-instructions.md` + `AGENTS.md` | — | Copilot 自定义指令 |
-
-卸载：`npx skills remove caveman`
-
-Copilot 适用于聊天、编辑和编码智能体。
-
-</details>
-
-<details>
-<summary><strong>其他智能体（opencode、Roo、Amp、Goose、Kiro 等 40+ 个）</strong></summary>
-
-[npx skills](https://github.com/vercel-labs/skills) 支持 40+ 个智能体：
-
-```bash
-npx skills add JuliusBrussee/caveman           # 自动检测智能体
-npx skills add JuliusBrussee/caveman -a amp
-npx skills add JuliusBrussee/caveman -a augment
-npx skills add JuliusBrussee/caveman -a goose
-npx skills add JuliusBrussee/caveman -a kiro-cli
-npx skills add JuliusBrussee/caveman -a roo
-# ... 以及更多
-```
-
-卸载：`npx skills remove caveman`
-
-> **Windows 注意：** `npx skills` 默认使用符号链接。如果符号链接失败，添加 `--copy`：`npx skills add JuliusBrussee/caveman --copy`
-
-**重要：** 这些智能体没有 hook 系统，因此 caveman 不会自动启动。说 `/caveman` 或 "talk like caveman" 来激活每个会话。
-
-**想要常驻？** 将此内容粘贴到你的智能体系统提示词或规则文件中 — caveman 将从第一条消息开始激活，每个会话：
-
-```
-Terse like caveman. Technical substance exact. Only fluff die.
-Drop: articles, filler (just/really/basically), pleasantries, hedging.
-Fragments OK. Short synonyms. Code unchanged.
-Pattern: [thing] [action] [reason]. [next step].
-ACTIVE EVERY RESPONSE. No revert after many turns. No filler drift.
-Code/commits/PRs: normal. Off: "stop caveman" / "normal mode".
-```
-
-放置位置：
-| 智能体 | 文件 |
-|-------|------|
-| opencode | `.config/opencode/AGENTS.md` |
-| Roo | `.roo/rules/caveman.md` |
-| Amp | 你的工作区系统提示词 |
-| 其他 | 你的智能体系统提示词或规则文件 |
-
-</details>
-
-## 使用方法
-
-通过以下方式触发：
-- `/caveman` 或 Codex `$caveman`
-- "talk like caveman"
-- "caveman mode"
-- "less tokens please"
-
-通过以下方式停止："stop caveman" 或 "normal mode"
-
-### 强度级别
-
-| 级别 | 触发方式 | 作用 |
-|-------|---------|------------|
-| **Lite** | `/caveman lite` | 删除填充词，保留语法。专业但无废话 |
-| **Full** | `/caveman full` | 默认 caveman。删除冠词，使用片段，完全原始 |
-| **Ultra** | `/caveman ultra` | 最大压缩。电报式。缩写一切 |
-
-### 文言文 (Wenyan) 模式
-
-古典中文文学压缩 — 相同的技术准确性，但使用人类发明的最 token 高效的书面语言。
-
-| 级别 | 触发方式 | 作用 |
-|-------|---------|------------|
-| **Wenyan-Lite** | `/caveman wenyan-lite` | 半文言。语法完整，填充词消失 |
-| **Wenyan-Full** | `/caveman wenyan` | 完整文言文。最大古典简洁性 |
-| **Wenyan-Ultra** | `/caveman wenyan-ultra` | 极端。预算有限的古代学者 |
-
-级别保持不变，直到你更改或会话结束。
-
-## Caveman 技能
-
-### caveman-commit
-
-`/caveman-commit` — 简洁的提交消息。Conventional Commits。≤50 字符的主题。原因重于内容。
-
-### caveman-review
-
-`/caveman-review` — 单行 PR 评论：`L42: 🔴 bug: user null. Add guard.` 没有废话。
-
-### caveman-help
-
-`/caveman-help` — 快速参考卡。所有模式、技能、命令，一个命令即可获取。
-
-### caveman-compress
-
-`/caveman:compress <filepath>` — caveman 让 Claude *说话*时使用更少的 token。**Compress** 让 Claude *阅读*时使用更少的 token。
-
-你的 `CLAUDE.md` 在**每次会话开始时**加载。Caveman Compress 将记忆文件重写为 caveman 语言，使 Claude 阅读更少的内容 — 而你不会丢失人类可读的原始文件。
-
-```
-/caveman:compress CLAUDE.md
-```
-
-```
-CLAUDE.md          ← 压缩版（Claude 每次会话都读取此文件 — 更少的 token）
-CLAUDE.original.md ← 人类可读备份（你阅读和编辑此文件）
-```
-
-| 文件 | 原始 | 压缩 | 节省 |
-|------|----------:|----------:|------:|
-| `claude-md-preferences.md` | 706 | 285 | **59.6%** |
-| `project-notes.md` | 1145 | 535 | **53.3%** |
-| `claude-md-project.md` | 1122 | 636 | **43.3%** |
-| `todo-list.md` | 627 | 388 | **38.1%** |
-| `mixed-with-code.md` | 888 | 560 | **36.9%** |
-| **平均** | **898** | **481** | **46%** |
-
-代码块、URL、文件路径、命令、标题、日期、版本号 — 任何技术内容都保持不变。只有散文会被压缩。查看完整的 [caveman-compress README](https://github.com/JuliusBrussee/caveman/blob/main/caveman-compress/README.md) 了解详情。[安全说明](https://github.com/JuliusBrussee/caveman/blob/main/caveman-compress/SECURITY.md)：Snyk 由于子进程/文件模式将其标记为高风险 — 这是误报。
-
-## 基准测试
-
-来自 Claude API 的真实 token 计数（[自行复现](https://github.com/JuliusBrussee/caveman/tree/main/benchmarks)）：
+"Be concise" 才是真正的基线；新模型已经懂它。在此之上，`/caveman` 中位数再少 3%，`/ultracave` 再少 35%。基于 3.1.0 规则测量，尚未重跑。规则本身约占 1,160 输入 token；如果你按请求付费（GitHub Copilot），更短的答案省不了钱。[测试框架](https://github.com/JuliusBrussee/caveman/blob/main/evals/README.md) · [caveman 落败的每一个案例](https://github.com/JuliusBrussee/caveman/blob/main/docs/HONEST-NUMBERS.md)
 
 <!-- BENCHMARK-TABLE-START -->
-| 任务 | 普通 (tokens) | Caveman (tokens) | 节省 |
-|------|---------------:|----------------:|------:|
-| 解释 React 重渲染 bug | 1180 | 159 | 87% |
-| 修复认证中间件 token 过期 | 704 | 121 | 83% |
-| 设置 PostgreSQL 连接池 | 2347 | 380 | 84% |
-| 解释 git rebase vs merge | 702 | 292 | 58% |
-| 重构 callback 为 async/await | 387 | 301 | 22% |
-| 架构：微服务 vs 单体 | 446 | 310 | 30% |
-| 审查 PR 安全问题 | 678 | 398 | 41% |
-| Docker 多阶段构建 | 1042 | 290 | 72% |
-| 调试 PostgreSQL 竞态条件 | 1200 | 232 | 81% |
-| 实现 React 错误边界 | 3454 | 456 | 87% |
-| **平均** | **1214** | **294** | **65%** |
-
-*范围：跨提示词节省 22%–87%。*
 <!-- BENCHMARK-TABLE-END -->
 
-> [!IMPORTANT]
-> Caveman 只影响输出 token — 思考/推理 token 保持不变。Caveman 不会让大脑变小。Caveman 让*嘴巴*变小。最大的收益是**可读性和速度**，成本节省是额外的奖励。
-
-2026 年 3 月的一篇论文["简洁性约束逆转语言模型的性能层次"](https://arxiv.org/abs/2604.00025)发现，将大型模型约束为简洁响应在某些基准测试上**将准确性提高了 26 个百分点**，并完全逆转了性能层次。冗长并不总是更好。有时更少的文字 = 更正确。
-
-## 评估
-
-Caveman 不只是声称 75%。Caveman **证明**它。
-
-`evals/` 目录有一个三臂评估框架，可以测量相对于适当控制的真实 token 压缩 — 不仅是"冗长 vs 技能"，而是"简洁 vs 技能"。因为将 caveman 与冗长的 Claude 进行比较会混淆技能与通用简洁性。那是作弊。Caveman 不作弊。
+**只想要这块石头？** 只装技能，不要代理：
 
 ```bash
-# 运行评估（需要 claude CLI）
-uv run python evals/llm_run.py
-
-# 读取结果（无需 API 密钥，离线运行）
-uv run --with tiktoken python evals/measure.py
+npx skills add JuliusBrussee/caveman -g
 ```
 
-## 给此仓库点星
+<a href="https://skills.sh/JuliusBrussee/caveman"><img src="https://skills.sh/b/JuliusBrussee/caveman" alt="skills.sh"></a>
 
-如果 caveman 为你节省了大量 token、大量金钱 — 请留下大量星星。⭐
+如果它没有自己启动，输入 `/caveman`（Codex 里是 `$caveman`）。说 `stop caveman` 回去。
+
+<details>
+<summary><strong>其他入口</strong>：Claude 应用和手机、Claude Code 插件、Gemini、一次装齐所有智能体、Windows、卸载</summary>
+
+<br>
+
+Claude 网页版、手机应用或 Cowork？没有终端。在你的 Claude 账户里加一次 caveman，位置在 Customize > Plugins：[步骤](https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md#claude-apps-claudeai-desktop-mobile-cowork)。尚未端到端测试。
+
+```bash
+# Claude Code 插件，每个交互会话自动启动，子智能体也生效
+claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman
+
+# Gemini CLI
+gemini extensions install https://github.com/JuliusBrussee/caveman
+
+# 一次装齐你机器上的所有智能体，外加 Claude Code 状态栏徽章（技能需 Node.js 18+，运行时需 22.13+）
+curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v4.2.0/install.sh | bash
+```
+
+已经在 Claude Code 里？同一块石头，斜杠形式。在跟 Claude 对话的地方输入：
+
+```text
+/plugin marketplace add JuliusBrussee/caveman
+/plugin install caveman@caveman
+```
+
+Windows，PowerShell 5.1+：
+
+```powershell
+irm https://raw.githubusercontent.com/JuliusBrussee/caveman/v4.2.0/install.ps1 | iex
+```
+
+npm 12 或更新版本会默认阻止 git 安装。上面的单行命令从 v3.2.0 起会自行处理。仍固定在 v3.1.0 或更早的旧单行命令在 npm 12+ 上会失败：请使用上面的命令，或者：
+`npx --allow-git=root -y github:JuliusBrussee/caveman#v4.2.0`
+
+改变主意：`npx -y github:JuliusBrussee/caveman -- --uninstall`（npm 12+ 再加 `--allow-git=root`）
+
+只装了技能？`npx skills remove JuliusBrussee/caveman -g` 收回。
+
+安装坏了？在这个仓库里打开你的智能体，说 *"Read INSTALL.md, install caveman for me."* 智能体自己修大脑。
+
+</details>
+
+## Read less：减少 33.2% 输入 token
+
+**声音缩小智能体说的东西。这块缩小它读的东西。答案相同：18/18 正确。** 6 个合成大工具输出任务，18 对，2026 年 8 月引擎。
+
+| 文件类型 | 文件经过 caveman | 文件节省 | 整个 Claude Code 会话，3 次运行 | 会话节省 |
+|---|---:|---:|---:|---:|
+| CSV | 28,041 → **314** | **98.9%** | 165,823 → 74,484 | **55.1%** |
+| 日志 | 22,810 → **348** | **98.5%** | 148,807 → 74,068 | **50.2%** |
+| YAML | 20,447 → **178** | **99.1%** | 132,124 → 71,027 | **46.2%** |
+| 测试输出 | 18,806 → **203** | **98.9%** | 150,377 → 108,514 | **27.8%** |
+| JSON | 18,837 → **281** | **98.5%** | 147,975 → 108,939 | **26.4%** |
+| HTML | 21,670 → 21,670 | 暂无 | 140,687 → 154,641 | 差了 9.9% |
+| **全部六项** | 130,611 → 22,994 | 82.4% | **885,793 → 591,673** | **33.2%** |
+
+*文件*是指每个测试文件单独经过今天的压缩器。*会话*指整个智能体运行，其中还包含系统提示词和工具，所以降幅更小。诚实说明：会话数据来自 2026 年 8 月的旧引擎，HTML 还没有压缩器所以它输了，每个测试文件都在 61 到 72 KB 噪声里藏了一条记录。你的结果会不同。同一套件的上限：18 个中 15 个正确，token 少 6.7%（区间跨过零；测试框架未公开）。[方法](https://github.com/JuliusBrussee/caveman/blob/main/docs/WRAP-BENCHMARK.md#per-file-compression)
+
+每个原始文件都留在你的磁盘上。智能体随时可以拉回来。
+
+## Auto：成本为 Opus xhigh 的 0.46x（过渡期）
+
+**智能体模型选择器里的新模型。选 Auto，caveman 为每个请求选择模型和强度。难题，大脑袋。简单题，省石头。**
+
+| 设置 | 任务解决率 | 每次尝试成本 | 中位时间 |
+|---|---:|---:|---:|
+| Opus 5.5，xhigh 强度，每个请求 | 44.3% | $7.83 | 35.2 分钟 |
+| **Auto**，仅 Claude 模型 | **43.7%** | **$3.59** | **15.9 分钟** |
+| **Auto**，加上 OpenAI 与开源模型 | 42.9% | $3.47 | 16.7 分钟 |
+
+Auto 的成本是 Opus 5.5 在 xhigh 下成本的 0.46×。节省 54%，时间不到一半。85 个来自 SWE-Interact 和 SWE-Together 的真实编码任务，每个尝试一次。诚实说明：运行只完成一半，0.5 分的差距在这个规模下无法区分（±7），大部分节省来自 Auto 在简单请求上降低强度。已经在用 Opus medium？预期收益更小；尚未测量。[完整表格与限制](https://github.com/JuliusBrussee/caveman/blob/main/docs/AUTO-BENCHMARK.md)
+
+```bash
+caveman login                  # 免费账户。Auto 出现在模型选择器里
+caveman providers add openai   # 可选：用自己的密钥给 Auto 更多模型
+```
+
+适用于 Claude Code、OpenCode，以及使用 ChatGPT 登录的 Codex，支持 API 密钥、Claude Pro/Max 或 ChatGPT。你选的其他模型照你选的运行。未登录：没有 Auto，不发送任何内容。[Auto 发送什么](#隐私)
+
+## Blocks：代码模式，脚本只写一次
+
+**代码模式的 skills.sh。** 代码模式是智能体写一个脚本，而不是一次又一次调用工具（[Cloudflare](https://blog.cloudflare.com/code-mode/)、[Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp)）。问题：智能体每个会话都写同一个脚本，扔掉，再写一遍。Blocks 把它留在你的仓库里，每次 pull request 检查它，再交还给它。
+
+| 输入 | 原始 | 智能体现在打的字 | Block |
+|---|---:|---:|---:|
+| `go test -v ./...`，326 个测试 | 10,561 | 397 · `\| tail -20` | **76** · `test-summary` |
+| 1.4 MB JSON 文件 | 251,893 | 236 · 自己的 heredoc | **227** · `json-peek` |
+| 366 行 Go 文件 | 3,111 | **250** · `grep -n` | 489 · `grep-defs` |
+
+数字是智能体读回的 token。一周内，一台机器上的智能体把同一个脚本写了 [394 次](https://github.com/caveman-ai/blocks#one-script-written-394-times-in-a-week)。[Purdue](https://arxiv.org/abs/2609.30725) 测得这个习惯最多占任务成本的 9.57%。`grep-defs` 输给裸 grep；这一行保持红色。[方法](https://github.com/caveman-ai/blocks#blocks-against-what-agents-type-now)
+
+随 caveman 附带。八个 block 就绪：`json-peek` · `jsonl-stats` · `test-summary` · `first-error` · `wait-for` · `grep-defs` · `http-json` · `replace-in-file`。当智能体开始打一个 block 已覆盖的脚本时，它收到一行提示：用这个 block。从不拒绝或改写命令。
+
+```bash
+caveman-blocks scan    # 这个月你的智能体重打了什么。脚本内容永不离开你的机器
+caveman-blocks init    # 规则和 block 索引写进这个仓库的 AGENTS.md
+```
+
+预发布（v0.1.0-rc.5）。仅 Python，尚无沙箱。自己的仓库，自己的星星：**[caveman-ai/blocks](https://github.com/caveman-ai/blocks)**
+
+## 更小的石头
+
+| 石头 | 做什么 | 实测 |
+|---|---|---|
+| `caveman learn` | 从磁盘上已有的智能体历史中，给你的 token 去处排名。`caveman learn implement` 每次一个 diff 应用修复，只在你同意时 | 暂无 |
+| 温热缓存 · 新 | 你离开后提供方会忘掉你的会话，下一个请求就按全价收费。caveman 在你暂停时保持 Anthropic 的提示缓存温热，仅在你自己的历史表明你会及时回来时。每次温热都列在 `caveman stats` 里 | 暂无 |
+| `caveman browse <url>` | 给智能体的压缩网页 | 对一个 200 行表格的 Playwright 快照，**121 token 而非 15,704**。极小表单反而大 2.3×。[基准](https://github.com/JuliusBrussee/caveman/blob/main/browse/BENCHMARK.md) |
+| `/caveman-compress <file>` | 缩小 `CLAUDE.md` 之类的记忆文件，保留备份 | 五个文件合计 **4,138 token 而非 6,198**，每个减少 22.8% 到 49.1%，所有标题、代码块、路径完好。[基准](https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman-compress/README.md#benchmarks) |
+| 中间件 | 在你已有的 Vercel AI SDK、LangChain、OpenAI 或 Anthropic 调用里做同样的压缩。[TypeScript](https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/typescript/README.md) · [Python](https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/python/README.md) · [每个框架](https://docs.caveman.so/caveman/middleware) · [团队用一个容器](https://github.com/JuliusBrussee/caveman/blob/main/docs/technical/deploy.md) | 暂无 |
+
+## 命令
+
+在终端里：
+
+```bash
+caveman claude                # 在 caveman 上启动智能体：codex · gemini · opencode · aider · kilo · qwen · hermes · openclaw · pi
+caveman status                # 开着什么、覆盖哪些智能体、下一步
+caveman on browse             # 开关某块石头：output · input · waste-fixes · routing · scripts · browse
+caveman login                 # 免费账户，开启 Auto
+caveman learn                 # 你的 token 去了哪里
+caveman trial -- claude       # 在你自己的工作上来一次真实会话 A/B
+caveman shrink -- pnpm test   # 压缩嘈杂的命令输出
+caveman convert --dry-run     # 像素模式：模型以图片读取的技能
+caveman stats                 # 你的 token 历史
+caveman doctor                # 一行一个问题，附带修复方法
+```
+
+在智能体里：
+
+| 命令 | 做什么 |
+|---|---|
+| `/caveman` · `/ultracave` · `/megacave` | 声音、咕哝、文言文。`/caveman status` 显示模式，`/caveman off` 停止 |
+| `/caveman-commit` | 单行 Conventional Commit |
+| `/caveman-review` | 一行一个发现：`L42: 🔴 null deref. Guard it.` |
+| `/caveman-compress <file>` | 缩小记忆文件并备份原始文件 |
+| `/caveman-stats` | 这个 Claude Code 会话的真实 token 用量 |
+| `/caveman-help` | 所有模式和命令，一屏搞定 |
+| `cavecrew` | 负责查找、编辑、审查代码的子智能体，用 caveman 汇报 |
+| `investigate-first` · `lean-build` · `surgical-patch` · `safe-refactor` · `migration` · `verify-and-stop` | 写更少代码的工作模式。任务合适时你的智能体会采用 |
+| `caveman-setup` · `caveman-discover` · `caveman-learn` · `caveman-manage` · `caveman-optimize` · `caveman-explore` · `caveman-evidence-review` | 在智能体内部驱动代理 |
+
+## Caveman Cloud
+
+**上面的一切都是给你用的编码智能体。Caveman Cloud 是给你构建的智能体用的。**
+
+你发布一个智能体。每次运行都花钱。它好吗？便宜吗？哪个改动让它变差了？Cloud 回答。
+
+| Cloud 做 | 你得到 |
+|---|---|
+| **可观测性** | 每次运行追踪到工作内容及其成本。从你的仓库、密钥、已有的日志或 OpenTelemetry 自动设置 |
+| **评估** | 在你自己的任务上，从真实流量中给答案质量打分 |
+| **Autopilot** | 提出更便宜的改动，在你录制的工作上测试，只有评估说答案一样好时才发布。你批准 pull request |
+| **证明** | 每个数字都说明它是实测、推断还是验证。节省只有真实流量显示后才算数 |
+
+<p align="center">
+<a href="https://app.caveman.so/signup"><b>免费注册</b></a> &nbsp;·&nbsp; <a href="https://caveman.so/demo">试用演示</a> &nbsp;·&nbsp; <a href="https://cal.com/caveman/chat">预约通话</a> &nbsp;·&nbsp; <a href="https://docs.caveman.so">文档</a>
+</p>
+
+## 在野外
+
+**ThePrimeagen**：*"这不可能真的有用。"* [观看](https://www.youtube.com/watch?v=L29q2LRiMRc)
+
+**Adobe Research**：[CAVEWOMAN](https://arxiv.org/abs/2606.24083)，arXiv，2026 年 6 月
+
+**JetBrains**：*"它很有趣，而且在质量上没有可测量的代价。"* [阅读](https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/)
+
+**Elastic**：[elastic-caveman](https://www.elastic.co/search-labs/blog/elastic-caveman-ai-token-reduction)，Elasticsearch Labs，2026 年 4 月
+
+**Hacker News**：[第 1 名，904 分](https://news.ycombinator.com/item?id=47647455)
+
+**GitHub Trending** 总榜第 1，2026 年 7 月 · **[Trendshift](https://trendshift.io/repositories/25391)** 当日第 1 仓库，2026 年 4 月 · **[Product Hunt](https://www.producthunt.com/products/caveman)** 当日第 8
+
+2026 年 4 月作为一个玩笑开始。现在超过 100,000 颗星。玩笑变认真了。声音没有。
 
 [![Star History Chart](https://api.star-history.com/svg?repos=JuliusBrussee/caveman&type=Date)](https://star-history.com/#JuliusBrussee/caveman&Date)
 
-## Julius Brussee 的其他作品
+## 隐私
 
-- **[Cavekit](https://github.com/JuliusBrussee/cavekit)** — Claude Code 的规范驱动开发。Caveman 语言 → 规范 → 并行构建 → 可运行的软件。
-- **[Revu](https://github.com/JuliusBrussee/revu-swift)** — 本地优先的 macOS 学习应用，具有 FSRS 间隔重复、卡片组、考试和学习指南。[revu.cards](https://revu.cards)
+- **技能**在你的机器上运行，不发送任何内容。一个例外：`/caveman-compress` 会把你压缩的文件发送给你配置的模型提供方。
+- **CLI** 默认发送使用统计：运行的命令、token 计数、caveman-blocks 命令与使用次数、随机安装 ID、操作系统和 IP。绝不发送你的提示词、代码、文件路径或你写的脚本。一个人免费维护它，这些统计显示下一步该做什么。永久关闭（包括 Blocks）：`caveman telemetry off` 或 `DO_NOT_TRACK=1`。
+- **Auto**，只在你登录并选择它之后：每个请求向 Caveman Cloud 发送你最新的请求（连同智能体附带的内容，如 CLAUDE.md、记忆或 @ 提及的文件）、前一个请求、智能体上一条回复的结尾，以及每个请求的工具名、强度、一些智能体头信息和上一个请求的 token 计数。免费计划下 Caveman 可能保留这些以改进路由。`caveman off routing` 停止。
+- **请求去哪：** 从你的机器到你的提供方，或用你自己的密钥通过 `caveman providers add` 添加的另一个提供方。只有路由到 Caveman Cloud 模型的请求会完整经过 Caveman Cloud（系统提示词、工具结果、代码），使用你 Caveman 项目存储的密钥，计费到该项目。`caveman providers cloud off` 停止。
+
+完整列表，以及如何删除已发送的遥测：[SECURITY.md](https://github.com/JuliusBrussee/caveman/blob/main/SECURITY.md)。
 
 ## 许可证
 
-MIT — 像开阔平原上的大量猛犸象一样自由。
+[Apache-2.0](LICENSE)，整个仓库。阅读它、fork 它、发布它、托管它。自由如开阔平原上的猛犸象。旧版本和第三方声明：[LICENSING.md](https://github.com/JuliusBrussee/caveman/blob/main/LICENSING.md)。"Caveman" 和石头标志是 Julius Brussee 的商标。
+
+## 引用
+
+```bibtex
+@software{brussee2026caveman,
+  author = {Brussee, Julius},
+  title  = {Caveman: why many token when few do trick},
+  year   = {2026},
+  url    = {https://github.com/JuliusBrussee/caveman}
+}
+```
+
+---
+
+<div align="center">
+
+🪨 **Caveman 帮你省 token。点星不花钱。公平交易。**
+
+<sub>
+<a href="https://github.com/JuliusBrussee/caveman/blob/main/docs/README.md">文档</a> ·
+<a href="https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md">安装矩阵</a> ·
+<a href="https://github.com/JuliusBrussee/caveman/blob/main/docs/HONEST-NUMBERS.md">诚实数字</a> ·
+<a href="https://github.com/JuliusBrussee/caveman/blob/main/CONTRIBUTING.md">贡献</a> ·
+<a href="https://app.caveman.so/signup">Caveman Cloud</a> ·
+<a href="https://github.com/JuliusBrussee/caveman/issues">Issues</a>
+</sub>
+
+</div>

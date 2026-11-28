@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>caveman - 为什么用很多 token，少量就能搞定</title>
+    <meta name="description" content="Caveman 让 AI 智能体说得更少、读得更少。代码保持精确。一条命令安装，支持 30+ 智能体。">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,13 +20,17 @@
             --text-primary: #faf9f5;
             --text-secondary: #b0aea5;
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Noto Serif SC', serif;
             background: var(--rock-dark);
@@ -33,11 +38,11 @@
             line-height: 1.7;
             overflow-x: hidden;
         }
-        
+
         .font-mono {
             font-family: 'JetBrains Mono', monospace;
         }
-        
+
         /* Texture overlay */
         .texture-overlay {
             position: fixed;
@@ -50,51 +55,42 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
             z-index: 1000;
         }
-        
+
         /* Gradient backgrounds */
         .gradient-cave {
             background: radial-gradient(ellipse at top right, rgba(217, 119, 87, 0.15) 0%, transparent 50%),
                         radial-gradient(ellipse at bottom left, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
                         var(--rock-dark);
         }
-        
+
         /* Animations */
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-20px); }
         }
-        
-        @keyframes pulse-glow {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-        
+
         .animate-float {
             animation: float 6s ease-in-out infinite;
         }
-        
-        .animate-pulse-glow {
-            animation: pulse-glow 3s ease-in-out infinite;
-        }
-        
+
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
-        
+
         ::-webkit-scrollbar-track {
             background: var(--rock-dark);
         }
-        
+
         ::-webkit-scrollbar-thumb {
             background: var(--rock-light);
             border-radius: 4px;
         }
-        
+
         ::-webkit-scrollbar-thumb:hover {
             background: var(--accent-orange);
         }
-        
+
         /* Card styles */
         .cave-card {
             background: rgba(45, 45, 42, 0.6);
@@ -102,13 +98,13 @@
             border: 1px solid rgba(138, 138, 133, 0.2);
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
+
         .cave-card:hover {
             border-color: rgba(217, 119, 87, 0.5);
             transform: translateY(-4px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
-        
+
         /* Code block */
         .code-block {
             background: rgba(26, 26, 24, 0.8);
@@ -116,7 +112,7 @@
             border-radius: 0.5rem;
             overflow-x: auto;
         }
-        
+
         /* Badge styles */
         .badge {
             display: inline-flex;
@@ -129,33 +125,18 @@
             border: 1px solid rgba(217, 119, 87, 0.3);
             color: var(--accent-orange);
         }
-        
-        /* Progress bar */
-        .progress-bar {
-            height: 8px;
-            background: var(--rock-mid);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-orange), var(--accent-amber));
-            border-radius: 4px;
-            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
+
         /* Navigation */
         .nav-link {
             position: relative;
             color: var(--text-secondary);
             transition: color 0.3s ease;
         }
-        
+
         .nav-link:hover {
             color: var(--text-primary);
         }
-        
+
         .nav-link::after {
             content: '';
             position: absolute;
@@ -166,11 +147,42 @@
             background: var(--accent-orange);
             transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
+
         .nav-link:hover::after {
             width: 100%;
         }
-        
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 1rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(74, 74, 70, 0.4);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid rgba(74, 74, 70, 0.2);
+            vertical-align: top;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table .num {
+            font-family: 'JetBrains Mono', monospace;
+            text-align: right;
+            white-space: nowrap;
+        }
+
         /* Stone decoration */
         .stone-pattern {
             position: absolute;
@@ -181,11 +193,19 @@
             filter: blur(60px);
             pointer-events: none;
         }
+
+        .section-kicker {
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: var(--accent-orange);
+            font-family: 'JetBrains Mono', monospace;
+        }
     </style>
 </head>
 <body class="gradient-cave">
     <div class="texture-overlay"></div>
-    
+
     <!-- Navigation -->
     <nav class="fixed top-0 left-0 right-0 z-50 bg-[#1a1a18]/80 backdrop-blur-md border-b border-[#4a4a46]/20">
         <div class="max-w-7xl mx-auto px-6 py-4">
@@ -194,14 +214,15 @@
                     <span class="text-3xl">🪨</span>
                     <span class="text-xl font-bold tracking-tight">caveman</span>
                 </div>
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#comparison" class="nav-link text-sm">使用前后对比</a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#say-less" class="nav-link text-sm">少说</a>
+                    <a href="#rocks" class="nav-link text-sm">六块石头</a>
+                    <a href="#read-less" class="nav-link text-sm">少读</a>
                     <a href="#install" class="nav-link text-sm">安装</a>
-                    <a href="#levels" class="nav-link text-sm">强度级别</a>
-                    <a href="#skills" class="nav-link text-sm">技能</a>
-                    <a href="#benchmarks" class="nav-link text-sm">基准测试</a>
+                    <a href="#commands" class="nav-link text-sm">命令</a>
+                    <a href="#proof" class="nav-link text-sm">证据</a>
                 </div>
-                <a href="https://github.com/JuliusBrussee/caveman" target="_blank" class="badge">
+                <a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener" class="badge">
                     ⭐ GitHub
                 </a>
             </div>
@@ -209,39 +230,50 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="min-h-[100dvh] flex items-center justify-center relative px-6 pt-20">
+    <section class="min-h-[100dvh] flex items-center justify-center relative px-6 pt-28 pb-16">
         <div class="stone-pattern top-20 right-20"></div>
         <div class="stone-pattern bottom-20 left-20"></div>
-        
+
         <div class="max-w-5xl mx-auto text-center relative z-10">
-            <div class="animate-float mb-8">
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 mb-8 px-4 py-2 rounded-full bg-[#d97757]/10 border border-[#d97757]/30">
+                <span class="text-xs md:text-sm text-[#d97757] font-bold">新：Caveman Code。免费。</span>
+                <span class="text-xs md:text-sm text-[#b0aea5]">Terminal-Bench 4 上每个已解决任务比 Codex 便宜 21%</span>
+            </div>
+
+            <div class="animate-float mb-6">
                 <span class="text-8xl md:text-9xl">🪨</span>
             </div>
-            
+
             <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight" style="line-height: 1.1;">
                 caveman
             </h1>
-            
+
             <p class="text-xl md:text-2xl text-[#b0aea5] mb-8 font-light">
                 为什么用很多 token，少量就能搞定
             </p>
-            
-            <div class="flex flex-wrap justify-center gap-4 mb-12">
-                <div class="badge">⭐ 1.2k+ Stars</div>
-                <div class="badge">📦 MIT License</div>
-                <div class="badge">🚀 75% Token 节省</div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <div class="badge">🪨 六块石头</div>
+                <div class="badge">🤖 支持 30+ 智能体</div>
+                <div class="badge">📦 Apache-2.0</div>
+                <div class="badge">🆓 免费</div>
             </div>
-            
+
             <div class="max-w-3xl mx-auto">
                 <p class="text-lg text-[#8a8a85] leading-relaxed mb-8">
-                    一个 <strong class="text-[#d97757]">Claude Code</strong> 技能/插件和 Codex 插件，让智能体像原始人一样说话——在保持完全技术准确性的同时，减少约 <strong class="text-[#f59e0b]">75% 的输出 token</strong>。
+                    Caveman 让你的 AI 编码智能体<strong class="text-[#d97757]">说得更少</strong>、<strong class="text-[#f59e0b]">读得更少</strong>。代码保持精确，大脑依然强大。安装一次，<code class="font-mono text-[#faf9f5]">claude</code>、Codex、Gemini CLI、OpenCode 以及 30+ 其他智能体全部生效——用你自己的密钥和 Claude Pro/Max 登录。
                 </p>
-                
+
+                <div class="code-block p-5 font-mono text-sm md:text-base text-[#faf9f5] mb-6 flex items-center justify-between gap-4 text-left">
+                    <span><span class="text-[#d97757]">$</span> npx @caveman-ai/cli@latest</span>
+                    <span class="text-[#8a8a85] text-xs hidden sm:inline">Node.js 22.13+</span>
+                </div>
+
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
                     <a href="#install" class="px-8 py-4 bg-[#d97757] hover:bg-[#c06646] text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105">
                         立即安装 →
                     </a>
-                    <a href="#comparison" class="px-8 py-4 border border-[#4a4a46] hover:border-[#d97757] text-[#b0aea5] hover:text-white font-medium rounded-lg transition-all duration-300">
+                    <a href="#say-less" class="px-8 py-4 border border-[#4a4a46] hover:border-[#d97757] text-[#b0aea5] hover:text-white font-medium rounded-lg transition-all duration-300">
                         查看效果
                     </a>
                 </div>
@@ -249,338 +281,653 @@
         </div>
     </section>
 
-    <!-- Comparison Section -->
-    <section id="comparison" class="py-24 px-6 relative">
+    <!-- Numbers -->
+    <section class="py-16 px-6 border-y border-[#4a4a46]/20 bg-[#2d2d2a]/30">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div>
+                <div class="text-2xl md:text-3xl font-black text-[#d97757]">33.2%</div>
+                <div class="text-sm text-[#8a8a85] mt-2">更少的输入 token<br><span class="text-xs">整个会话，6 个任务 18 对</span></div>
+            </div>
+            <div>
+                <div class="text-2xl md:text-3xl font-black text-[#f59e0b]">0.46×</div>
+                <div class="text-sm text-[#8a8a85] mt-2">Opus xhigh 的成本<br><span class="text-xs">Auto，85 个任务，过渡期</span></div>
+            </div>
+            <div>
+                <div class="text-2xl md:text-3xl font-black text-[#788c5d]">397 → 76</div>
+                <div class="text-sm text-[#8a8a85] mt-2">一次测试运行的 token<br><span class="text-xs">Blocks 对 | tail -20</span></div>
+            </div>
+            <div>
+                <div class="text-2xl md:text-3xl font-black text-[#6a9bcc]">1.4–2.4×</div>
+                <div class="text-sm text-[#8a8a85] mt-2">更便宜<br><span class="text-xs">Adobe Research，八个模型</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Say less -->
+    <section id="say-less" class="py-24 px-6 relative">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">使用前后对比</h2>
-                <p class="text-[#8a8a85] text-lg">相同的修复。减少 75% 的文字。大脑依然强大。</p>
+                <div class="section-kicker mb-4">Say less</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">caveman 的声音</h2>
+                <p class="text-[#8a8a85] text-lg">是一种声音，不是破碎的语法。每条回复都遵循同一结构。</p>
             </div>
-            
+
             <div class="grid md:grid-cols-2 gap-8 mb-12">
-                <!-- Normal Claude -->
+                <!-- Normal -->
                 <div class="cave-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-4">
                         <span class="text-2xl">🗣️</span>
-                        <h3 class="text-xl font-bold">普通 Claude</h3>
-                        <span class="badge ml-auto">69 tokens</span>
+                        <h3 class="text-xl font-bold">普通智能体</h3>
+                        <span class="badge ml-auto">63 token</span>
                     </div>
                     <div class="code-block p-4 font-mono text-sm text-[#b0aea5]">
                         "The reason your React component is re-rendering is likely because you're creating a new object reference on each render cycle. When you pass an inline object as a prop, React's shallow comparison sees it as a different object every time, which triggers a re-render. I'd recommend using useMemo to memoize the object."
                     </div>
                 </div>
-                
-                <!-- Caveman Claude -->
+
+                <!-- Caveman -->
                 <div class="cave-card rounded-2xl p-6 border-[#d97757]/30">
                     <div class="flex items-center gap-3 mb-4">
                         <span class="text-2xl">🪨</span>
-                        <h3 class="text-xl font-bold text-[#d97757]">原始人 Claude</h3>
-                        <span class="badge ml-auto bg-[#d97757]/30 border-[#d97757]/50">19 tokens</span>
+                        <h3 class="text-xl font-bold text-[#d97757]">Caveman 智能体</h3>
+                        <span class="badge ml-auto bg-[#d97757]/30 border-[#d97757]/50">20 token</span>
                     </div>
                     <div class="code-block p-4 font-mono text-sm text-[#faf9f5]">
-                        "New object ref each render. Inline object prop = new ref = re-render. Wrap in `useMemo`."
+                        "New object ref each render, so React re-renders. Wrap the prop in `useMemo`."
                     </div>
                 </div>
             </div>
-            
-            <!-- Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="cave-card rounded-xl p-6 text-center">
-                    <div class="text-3xl font-black text-[#d97757] mb-2">75%</div>
-                    <div class="text-sm text-[#8a8a85]">节省 TOKEN</div>
-                    <div class="progress-bar mt-3">
-                        <div class="progress-fill" style="width: 75%"></div>
-                    </div>
-                </div>
-                <div class="cave-card rounded-xl p-6 text-center">
-                    <div class="text-3xl font-black text-[#f59e0b] mb-2">100%</div>
-                    <div class="text-sm text-[#8a8a85]">技术准确性</div>
-                    <div class="progress-bar mt-3">
-                        <div class="progress-fill" style="width: 100%"></div>
-                    </div>
-                </div>
-                <div class="cave-card rounded-xl p-6 text-center">
-                    <div class="text-3xl font-black text-[#788c5d] mb-2">~3x</div>
-                    <div class="text-sm text-[#8a8a85]">速度提升</div>
-                    <div class="progress-bar mt-3">
-                        <div class="progress-fill" style="width: 66%"></div>
-                    </div>
-                </div>
-                <div class="cave-card rounded-xl p-6 text-center">
-                    <div class="text-3xl font-black text-[#6a9bcc] mb-2">OOG</div>
-                    <div class="text-sm text-[#8a8a85]">氛围</div>
-                    <div class="progress-bar mt-3">
-                        <div class="progress-fill" style="width: 100%"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Intensity Levels -->
-    <section id="levels" class="py-24 px-6 bg-[#2d2d2a]/30">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">选择你的原始程度</h2>
-                <p class="text-[#8a8a85] text-lg">相同的答案。你决定说多少字。</p>
-            </div>
-            
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Lite -->
+            <p class="text-center text-[#b0aea5] mb-12">
+                相同的修复。63 token 变成 20。<strong class="text-[#faf9f5]">大脑依然强大。</strong>
+            </p>
+
+            <!-- Modes -->
+            <div class="grid sm:grid-cols-3 gap-6 mb-16">
                 <div class="cave-card rounded-2xl p-6">
-                    <div class="text-3xl mb-4">🪶</div>
-                    <h3 class="text-xl font-bold mb-3">轻量级</h3>
-                    <div class="code-block p-3 font-mono text-xs text-[#b0aea5] mb-4">
-                        "Your component re-renders because you create a new object reference each render. Inline object props fail shallow comparison every time. Wrap it in `useMemo`."
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold">/caveman</h3>
+                        <span class="badge">20 token</span>
                     </div>
-                    <code class="text-xs text-[#d97757]">/caveman lite</code>
+                    <div class="code-block p-3 font-mono text-xs text-[#b0aea5] mb-3">
+                        New object ref each render, so React re-renders. Wrap the prop in `useMemo`.
+                    </div>
+                    <p class="text-xs text-[#8a8a85]">完整 caveman。默认档位。</p>
                 </div>
-                
-                <!-- Full -->
                 <div class="cave-card rounded-2xl p-6 border-[#d97757]/30">
-                    <div class="text-3xl mb-4">🪨</div>
-                    <h3 class="text-xl font-bold mb-3 text-[#d97757]">完整</h3>
-                    <div class="code-block p-3 font-mono text-xs text-[#faf9f5] mb-4">
-                        "New object ref each render. Inline object prop = new ref = re-render. Wrap in `useMemo`."
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold text-[#d97757]">/ultracave</h3>
+                        <span class="badge">14 token</span>
                     </div>
-                    <code class="text-xs text-[#d97757]">/caveman full</code>
+                    <div class="code-block p-3 font-mono text-xs text-[#faf9f5] mb-3">
+                        Inline object prop, new ref, re-render. `useMemo`.
+                    </div>
+                    <p class="text-xs text-[#8a8a85]">极限压缩。中位数再少 35%。</p>
                 </div>
-                
-                <!-- Ultra -->
                 <div class="cave-card rounded-2xl p-6">
-                    <div class="text-3xl mb-4">🔥</div>
-                    <h3 class="text-xl font-bold mb-3">极限</h3>
-                    <div class="code-block p-3 font-mono text-xs text-[#b0aea5] mb-4">
-                        "Inline obj prop → new ref → re-render. `useMemo`."
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold">/megacave</h3>
+                        <span class="badge">13 token</span>
                     </div>
-                    <code class="text-xs text-[#d97757]">/caveman ultra</code>
-                </div>
-                
-                <!-- Wenyan -->
-                <div class="cave-card rounded-2xl p-6">
-                    <div class="text-3xl mb-4">📜</div>
-                    <h3 class="text-xl font-bold mb-3">文言文</h3>
-                    <div class="code-block p-3 font-mono text-xs text-[#b0aea5] mb-4">
-                        "物出新參照，致重繪。useMemo Wrap之。"
+                    <div class="code-block p-3 font-mono text-xs text-[#b0aea5] mb-3">
+                        新參照致重繪。`useMemo`。
                     </div>
-                    <code class="text-xs text-[#d97757]">/caveman wenyan</code>
+                    <p class="text-xs text-[#8a8a85]">文言文。最 token 高效的书面语言。</p>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Installation -->
-    <section id="install" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">安装</h2>
-                <p class="text-[#8a8a85] text-lg">选择你的智能体。一条命令。完成。</p>
+            <!-- Rules -->
+            <div class="text-center mb-8">
+                <h3 class="text-2xl md:text-3xl font-black">七条规则</h3>
             </div>
-            
-            <div class="space-y-4">
-                <!-- Claude Code -->
-                <div class="cave-card rounded-xl p-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-                        <div class="flex items-center gap-3 min-w-[200px]">
-                            <span class="text-2xl">🤖</span>
-                            <span class="font-bold">Claude Code</span>
-                        </div>
-                        <div class="flex-1 code-block p-4 font-mono text-sm text-[#b0aea5]">
-                            claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Cursor -->
-                <div class="cave-card rounded-xl p-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-                        <div class="flex items-center gap-3 min-w-[200px]">
-                            <span class="text-2xl">👆</span>
-                            <span class="font-bold">Cursor</span>
-                        </div>
-                        <div class="flex-1 code-block p-4 font-mono text-sm text-[#b0aea5]">
-                            npx skills add JuliusBrussee/caveman -a cursor
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Windsurf -->
-                <div class="cave-card rounded-xl p-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-                        <div class="flex items-center gap-3 min-w-[200px]">
-                            <span class="text-2xl">🌊</span>
-                            <span class="font-bold">Windsurf</span>
-                        </div>
-                        <div class="flex-1 code-block p-4 font-mono text-sm text-[#b0aea5]">
-                            npx skills add JuliusBrussee/caveman -a windsurf
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Gemini CLI -->
-                <div class="cave-card rounded-xl p-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-                        <div class="flex items-center gap-3 min-w-[200px]">
-                            <span class="text-2xl">♊</span>
-                            <span class="font-bold">Gemini CLI</span>
-                        </div>
-                        <div class="flex-1 code-block p-4 font-mono text-sm text-[#b0aea5]">
-                            gemini extensions install https://github.com/JuliusBrussee/caveman
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Codex -->
-                <div class="cave-card rounded-xl p-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-                        <div class="flex items-center gap-3 min-w-[200px]">
-                            <span class="text-2xl">📖</span>
-                            <span class="font-bold">Codex</span>
-                        </div>
-                        <div class="flex-1 code-block p-4 font-mono text-sm text-[#b0aea5]">
-                            克隆仓库 → /plugins → 搜索 "Caveman" → 安装
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Others -->
-                <div class="cave-card rounded-xl p-6">
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-                        <div class="flex items-center gap-3 min-w-[200px]">
-                            <span class="text-2xl">📦</span>
-                            <span class="font-bold">其他 (40+)</span>
-                        </div>
-                        <div class="flex-1 code-block p-4 font-mono text-sm text-[#b0aea5]">
-                            npx skills add JuliusBrussee/caveman
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="py-24 px-6 bg-[#2d2d2a]/30">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">Caveman 技能</h2>
-                <p class="text-[#8a8a85] text-lg">不止是说话方式。更多强大功能。</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-6">
-                <!-- caveman-commit -->
-                <div class="cave-card rounded-2xl p-8">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-[#d97757]/20 flex items-center justify-center text-2xl">
-                            📝
-                        </div>
-                        <h3 class="text-2xl font-bold">caveman-commit</h3>
-                    </div>
-                    <p class="text-[#8a8a85] mb-4">简洁的提交消息。Conventional Commits。≤50 字符的主题。原因重于内容。</p>
-                    <code class="text-sm text-[#d97757] font-mono">/caveman-commit</code>
-                </div>
-                
-                <!-- caveman-review -->
-                <div class="cave-card rounded-2xl p-8">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-[#f59e0b]/20 flex items-center justify-center text-2xl">
-                            🔍
-                        </div>
-                        <h3 class="text-2xl font-bold">caveman-review</h3>
-                    </div>
-                    <p class="text-[#8a8a85] mb-4">单行 PR 评论：L42: 🔴 bug: user null. Add guard. 没有废话。</p>
-                    <code class="text-sm text-[#d97757] font-mono">/caveman-review</code>
-                </div>
-                
-                <!-- caveman-compress -->
-                <div class="cave-card rounded-2xl p-8 md:col-span-2">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-[#788c5d]/20 flex items-center justify-center text-2xl">
-                            🗜️
-                        </div>
-                        <h3 class="text-2xl font-bold">caveman-compress</h3>
-                    </div>
-                    <p class="text-[#8a8a85] mb-4">caveman 让 Claude <em>说话</em>时使用更少的 token。<strong>Compress</strong> 让 Claude <em>阅读</em>时使用更少的 token。每会话减少约 46% 输入 token。</p>
-                    <code class="text-sm text-[#d97757] font-mono">/caveman:compress CLAUDE.md</code>
-                </div>
-                
-                <!-- caveman-help -->
-                <div class="cave-card rounded-2xl p-8">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-[#6a9bcc]/20 flex items-center justify-center text-2xl">
-                            ❓
-                        </div>
-                        <h3 class="text-2xl font-bold">caveman-help</h3>
-                    </div>
-                    <p class="text-[#8a8a85] mb-4">快速参考卡。所有模式、技能、命令，一个命令即可获取。</p>
-                    <code class="text-sm text-[#d97757] font-mono">/caveman-help</code>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Benchmarks -->
-    <section id="benchmarks" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">基准测试</h2>
-                <p class="text-[#8a8a85] text-lg">来自 Claude API 的真实 token 计数</p>
-            </div>
-            
-            <div class="cave-card rounded-2xl p-8 overflow-x-auto">
-                <table class="w-full min-w-[600px]">
+            <div class="cave-card rounded-2xl p-6 md:p-8 overflow-x-auto">
+                <table class="data-table min-w-[640px]">
                     <thead>
-                        <tr class="border-b border-[#4a4a46]/30">
-                            <th class="text-left py-4 px-4 font-bold text-[#b0aea5]">任务</th>
-                            <th class="text-right py-4 px-4 font-bold text-[#b0aea5]">普通</th>
-                            <th class="text-right py-4 px-4 font-bold text-[#b0aea5]">Caveman</th>
-                            <th class="text-right py-4 px-4 font-bold text-[#d97757]">节省</th>
+                        <tr>
+                            <th>规则</th>
+                            <th>含义</th>
                         </tr>
                     </thead>
-                    <tbody class="font-mono text-sm">
-                        <tr class="border-b border-[#4a4a46]/20">
-                            <td class="py-4 px-4">解释 React 重渲染 bug</td>
-                            <td class="text-right py-4 px-4 text-[#8a8a85]">1180</td>
-                            <td class="text-right py-4 px-4 text-[#faf9f5]">159</td>
-                            <td class="text-right py-4 px-4 text-[#d97757] font-bold">87%</td>
+                    <tbody class="text-sm">
+                        <tr>
+                            <td class="font-bold whitespace-nowrap">先给答案</td>
+                            <td class="text-[#b0aea5]"><code class="font-mono text-[#faf9f5]">[东西] [动作] [原因]. [下一步].</code> 不打招呼，不说 "let me"，不复述</td>
                         </tr>
-                        <tr class="border-b border-[#4a4a46]/20">
-                            <td class="py-4 px-4">修复认证中间件 token 过期</td>
-                            <td class="text-right py-4 px-4 text-[#8a8a85]">704</td>
-                            <td class="text-right py-4 px-4 text-[#faf9f5]">121</td>
-                            <td class="text-right py-4 px-4 text-[#d97757] font-bold">83%</td>
+                        <tr>
+                            <td class="font-bold whitespace-nowrap">一句一个意思</td>
+                            <td class="text-[#b0aea5]">基于 ASD-STE100（飞机维修手册的受控英语）：最多 20 词，主动语态，一物一词</td>
                         </tr>
-                        <tr class="border-b border-[#4a4a46]/20">
-                            <td class="py-4 px-4">设置 PostgreSQL 连接池</td>
-                            <td class="text-right py-4 px-4 text-[#8a8a85]">2347</td>
-                            <td class="text-right py-4 px-4 text-[#faf9f5]">380</td>
-                            <td class="text-right py-4 px-4 text-[#d97757] font-bold">84%</td>
+                        <tr>
+                            <td class="font-bold whitespace-nowrap">意思从不丢</td>
+                            <td class="text-[#b0aea5]">冠词可以删。<em>not</em>、<em>never</em>、<em>no</em>、<em>only</em> 永不删。数字和单位保持精确</td>
                         </tr>
-                        <tr class="border-b border-[#4a4a46]/20">
-                            <td class="py-4 px-4">Docker 多阶段构建</td>
-                            <td class="text-right py-4 px-4 text-[#8a8a85]">1042</td>
-                            <td class="text-right py-4 px-4 text-[#faf9f5]">290</td>
-                            <td class="text-right py-4 px-4 text-[#d97757] font-bold">72%</td>
+                        <tr>
+                            <td class="font-bold whitespace-nowrap">载荷原样</td>
+                            <td class="text-[#b0aea5]">代码、命令、路径、错误信息逐字符不动</td>
                         </tr>
-                        <tr class="border-b border-[#4a4a46]/20">
-                            <td class="py-4 px-4">实现 React 错误边界</td>
-                            <td class="text-right py-4 px-4 text-[#8a8a85]">3454</td>
-                            <td class="text-right py-4 px-4 text-[#faf9f5]">456</td>
-                            <td class="text-right py-4 px-4 text-[#d97757] font-bold">87%</td>
+                        <tr>
+                            <td class="font-bold whitespace-nowrap">不演戏</td>
+                            <td class="text-[#b0aea5]">没有 "me think"。工具调用之间不闲聊。caveman 说法不更短，普通说法胜出</td>
                         </tr>
-                        <tr class="bg-[#d97757]/10">
-                            <td class="py-4 px-4 font-bold">平均</td>
-                            <td class="text-right py-4 px-4 text-[#8a8a85]">1214</td>
-                            <td class="text-right py-4 px-4 text-[#faf9f5]">294</td>
-                            <td class="text-right py-4 px-4 text-[#d97757] font-bold">65%</td>
+                        <tr>
+                            <td class="font-bold whitespace-nowrap">知道何时停</td>
+                            <td class="text-[#b0aea5]">安全警告、不可逆操作、困惑的用户，用完整句子。然后恢复咕哝</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold whitespace-nowrap">你的提示词归你</td>
+                            <td class="text-[#b0aea5]">永不改写。研究说那样会反效果</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            
-            <p class="text-center text-[#8a8a85] mt-6 text-sm">
-                范围：跨提示词节省 22%–87%
+
+            <p class="text-center text-[#8a8a85] text-sm mt-6">
+                十个开发问题，claude-opus-5-5：无指令 6,983 token · <code class="font-mono">Answer concisely.</code> 4,334 · <code class="font-mono">/caveman</code> 4,119 · <code class="font-mono">/ultracave</code> 2,693。
+                n=10，不是承诺。"Be concise" 才是真正的基线。
             </p>
+        </div>
+    </section>
+
+    <!-- Six rocks -->
+    <section id="rocks" class="py-24 px-6 bg-[#2d2d2a]/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-kicker mb-4">4.0 新结构</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">六块石头，一次安装</h2>
+                <p class="text-[#8a8a85] text-lg">安装后全部开启。每一块都有自己的开关。<code class="font-mono text-[#faf9f5]">caveman status</code> 查看，<code class="font-mono text-[#faf9f5]">caveman off browse</code> 关闭。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="cave-card rounded-2xl p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#d97757]/20 flex items-center justify-center text-xl">🗣️</div>
+                        <h3 class="text-xl font-bold">少说</h3>
+                    </div>
+                    <p class="text-[#8a8a85] text-sm mb-4">智能体回答短。代码保持精确。</p>
+                    <p class="text-xs text-[#d97757] font-mono">比 "Answer concisely." 短 3%（ultracave 35%），n=10</p>
+                </div>
+
+                <div class="cave-card rounded-2xl p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#f59e0b]/20 flex items-center justify-center text-xl">📉</div>
+                        <h3 class="text-xl font-bold">少读</h3>
+                    </div>
+                    <p class="text-[#8a8a85] text-sm mb-4">日志、JSON、CSV、测试输出在模型读之前先缩小。</p>
+                    <p class="text-xs text-[#f59e0b] font-mono">每会话输入 token 减少 33.2%</p>
+                </div>
+
+                <div class="cave-card rounded-2xl p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#6a9bcc]/20 flex items-center justify-center text-xl">🧭</div>
+                        <h3 class="text-xl font-bold">Auto <span class="badge ml-2">新</span></h3>
+                    </div>
+                    <p class="text-[#8a8a85] text-sm mb-4">为每个请求选择模型和思考强度。难题大脑袋，简单题省石头。</p>
+                    <p class="text-xs text-[#6a9bcc] font-mono">Opus xhigh 成本的 0.46×（85 个任务，过渡期）</p>
+                </div>
+
+                <div class="cave-card rounded-2xl p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#788c5d]/20 flex items-center justify-center text-xl">🧱</div>
+                        <h3 class="text-xl font-bold">Blocks <span class="badge ml-2">新</span></h3>
+                    </div>
+                    <p class="text-[#8a8a85] text-sm mb-4">代码模式：智能体保留它写的脚本，下次直接再运行。</p>
+                    <p class="text-xs text-[#788c5d] font-mono">一次测试运行 397 → 76 token</p>
+                </div>
+
+                <div class="cave-card rounded-2xl p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#d97757]/20 flex items-center justify-center text-xl">🧹</div>
+                        <h3 class="text-xl font-bold">浪费修复</h3>
+                    </div>
+                    <p class="text-[#8a8a85] text-sm mb-4">找出你的 token 去了哪里并修复。新增：你暂停时保持提示缓存温热。</p>
+                    <p class="text-xs text-[#8a8a85] font-mono">尚未测量</p>
+                </div>
+
+                <div class="cave-card rounded-2xl p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#6a9bcc]/20 flex items-center justify-center text-xl">🌐</div>
+                        <h3 class="text-xl font-bold">Browse</h3>
+                    </div>
+                    <p class="text-[#8a8a85] text-sm mb-4">网页以压缩形式返回给智能体。</p>
+                    <p class="text-xs text-[#6a9bcc] font-mono">整页比 Playwright 小 14.9%；200 行表格带查询 121 对 15,704 token</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Read less -->
+    <section id="read-less" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-kicker mb-4">Read less</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">减少 33.2% 输入 token</h2>
+                <p class="text-[#8a8a85] text-lg">声音缩小智能体说的东西。这块缩小它读的东西。答案相同：18/18 正确。</p>
+            </div>
+
+            <div class="cave-card rounded-2xl p-6 md:p-8 overflow-x-auto">
+                <table class="data-table min-w-[720px]">
+                    <thead>
+                        <tr>
+                            <th>文件类型</th>
+                            <th class="text-right">文件经过 caveman</th>
+                            <th class="text-right">文件节省</th>
+                            <th class="text-right">整个会话（3 次运行）</th>
+                            <th class="text-right">会话节省</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr>
+                            <td>CSV</td>
+                            <td class="num text-[#8a8a85]">28,041 → <span class="text-[#faf9f5]">314</span></td>
+                            <td class="num text-[#d97757] font-bold">98.9%</td>
+                            <td class="num text-[#8a8a85]">165,823 → 74,484</td>
+                            <td class="num text-[#d97757] font-bold">55.1%</td>
+                        </tr>
+                        <tr>
+                            <td>日志</td>
+                            <td class="num text-[#8a8a85]">22,810 → <span class="text-[#faf9f5]">348</span></td>
+                            <td class="num text-[#d97757] font-bold">98.5%</td>
+                            <td class="num text-[#8a8a85]">148,807 → 74,068</td>
+                            <td class="num text-[#d97757] font-bold">50.2%</td>
+                        </tr>
+                        <tr>
+                            <td>YAML</td>
+                            <td class="num text-[#8a8a85]">20,447 → <span class="text-[#faf9f5]">178</span></td>
+                            <td class="num text-[#d97757] font-bold">99.1%</td>
+                            <td class="num text-[#8a8a85]">132,124 → 71,027</td>
+                            <td class="num text-[#d97757] font-bold">46.2%</td>
+                        </tr>
+                        <tr>
+                            <td>测试输出</td>
+                            <td class="num text-[#8a8a85]">18,806 → <span class="text-[#faf9f5]">203</span></td>
+                            <td class="num text-[#d97757] font-bold">98.9%</td>
+                            <td class="num text-[#8a8a85]">150,377 → 108,514</td>
+                            <td class="num text-[#d97757] font-bold">27.8%</td>
+                        </tr>
+                        <tr>
+                            <td>JSON</td>
+                            <td class="num text-[#8a8a85]">18,837 → <span class="text-[#faf9f5]">281</span></td>
+                            <td class="num text-[#d97757] font-bold">98.5%</td>
+                            <td class="num text-[#8a8a85]">147,975 → 108,939</td>
+                            <td class="num text-[#d97757] font-bold">26.4%</td>
+                        </tr>
+                        <tr>
+                            <td>HTML</td>
+                            <td class="num text-[#8a8a85]">21,670 → 21,670</td>
+                            <td class="num text-[#8a8a85]">暂无</td>
+                            <td class="num text-[#8a8a85]">140,687 → 154,641</td>
+                            <td class="num text-[#8a8a85]">差了 9.9%</td>
+                        </tr>
+                        <tr class="bg-[#d97757]/10">
+                            <td class="font-bold">全部六项</td>
+                            <td class="num text-[#faf9f5]">130,611 → 22,994</td>
+                            <td class="num text-[#d97757] font-bold">82.4%</td>
+                            <td class="num text-[#faf9f5]">885,793 → 591,673</td>
+                            <td class="num text-[#d97757] font-bold">33.2%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="text-[#8a8a85] text-sm mt-6 leading-relaxed max-w-4xl mx-auto">
+                <em>文件</em>指每个测试文件单独经过今天的压缩器。<em>会话</em>指整个智能体运行，还包含系统提示词和工具，所以降幅更小。诚实说明：会话数据来自 2026 年 8 月的旧引擎，HTML 还没有压缩器所以它输了，每个测试文件都在 61 到 72 KB 噪声里藏了一条记录。你的结果会不同。原始文件始终留在你的磁盘上，智能体随时可以拉回来。
+            </p>
+        </div>
+    </section>
+
+    <!-- Auto -->
+    <section id="auto" class="py-24 px-6 bg-[#2d2d2a]/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-kicker mb-4">Auto · 新</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">成本为 Opus xhigh 的 0.46×</h2>
+                <p class="text-[#8a8a85] text-lg">智能体模型选择器里的新模型。选 Auto，caveman 为每个请求选择模型和强度。</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="cave-card rounded-2xl p-6 md:p-8 overflow-x-auto">
+                    <table class="data-table min-w-[420px]">
+                        <thead>
+                            <tr>
+                                <th>设置</th>
+                                <th class="text-right">解决率</th>
+                                <th class="text-right">每次成本</th>
+                                <th class="text-right">中位时间</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr>
+                                <td>Opus 5.5，xhigh，每个请求</td>
+                                <td class="num text-[#8a8a85]">44.3%</td>
+                                <td class="num text-[#8a8a85]">$7.83</td>
+                                <td class="num text-[#8a8a85]">35.2 分</td>
+                            </tr>
+                            <tr class="bg-[#d97757]/10">
+                                <td class="font-bold">Auto，仅 Claude 模型</td>
+                                <td class="num text-[#faf9f5] font-bold">43.7%</td>
+                                <td class="num text-[#d97757] font-bold">$3.59</td>
+                                <td class="num text-[#d97757] font-bold">15.9 分</td>
+                            </tr>
+                            <tr>
+                                <td>Auto，加 OpenAI 与开源模型</td>
+                                <td class="num text-[#8a8a85]">42.9%</td>
+                                <td class="num text-[#8a8a85]">$3.47</td>
+                                <td class="num text-[#8a8a85]">16.7 分</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-[#8a8a85] text-xs mt-5 leading-relaxed">
+                        85 个来自 SWE-Interact 和 SWE-Together 的真实编码任务，每个尝试一次。节省 54%，时间不到一半。诚实说明：运行只完成一半，0.5 分差距在这个规模无法区分（±7），大部分节省来自 Auto 在简单请求上降低强度。已在用 Opus medium？预期收益更小；尚未测量。
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="code-block p-5 font-mono text-sm">
+                        <div class="text-[#8a8a85]"># 免费账户。Auto 出现在模型选择器里</div>
+                        <div class="text-[#faf9f5]"><span class="text-[#d97757]">$</span> caveman login</div>
+                        <div class="text-[#8a8a85] mt-3"># 可选：用自己的密钥给 Auto 更多模型</div>
+                        <div class="text-[#faf9f5]"><span class="text-[#d97757]">$</span> caveman providers add openai</div>
+                    </div>
+                    <div class="cave-card rounded-xl p-6">
+                        <p class="text-sm text-[#b0aea5] leading-relaxed">
+                            适用于 Claude Code、OpenCode，以及使用 ChatGPT 登录的 Codex，支持 API 密钥、Claude Pro/Max 或 ChatGPT。你选的其他模型照你选的运行。未登录：没有 Auto，不发送任何内容。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blocks -->
+    <section id="blocks" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-kicker mb-4">Blocks · 新</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">代码模式，脚本只写一次</h2>
+                <p class="text-[#8a8a85] text-lg max-w-3xl mx-auto">代码模式是智能体写一个脚本，而不是一次又一次调用工具。问题：每个会话都写同一个脚本，扔掉，再写一遍。Blocks 把它留在你的仓库里。</p>
+            </div>
+
+            <div class="cave-card rounded-2xl p-6 md:p-8 overflow-x-auto mb-8">
+                <table class="data-table min-w-[640px]">
+                    <thead>
+                        <tr>
+                            <th>输入</th>
+                            <th class="text-right">原始</th>
+                            <th class="text-right">智能体现在打的字</th>
+                            <th class="text-right">Block</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr>
+                            <td><code class="font-mono">go test -v ./...</code>，326 个测试</td>
+                            <td class="num text-[#8a8a85]">10,561</td>
+                            <td class="num text-[#8a8a85]">397 · <code class="font-mono">| tail -20</code></td>
+                            <td class="num text-[#d97757] font-bold">76 · test-summary</td>
+                        </tr>
+                        <tr>
+                            <td>1.4 MB JSON 文件</td>
+                            <td class="num text-[#8a8a85]">251,893</td>
+                            <td class="num text-[#8a8a85]">236 · 自己的 heredoc</td>
+                            <td class="num text-[#d97757] font-bold">227 · json-peek</td>
+                        </tr>
+                        <tr>
+                            <td>366 行 Go 文件</td>
+                            <td class="num text-[#8a8a85]">3,111</td>
+                            <td class="num text-[#faf9f5] font-bold">250 · grep -n</td>
+                            <td class="num text-[#8a8a85]">489 · grep-defs</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-[#8a8a85] text-xs mt-5 leading-relaxed">
+                    数字是智能体读回的 token。一周内，一台机器上的智能体把同一个脚本写了 394 次。Purdue 测得这个习惯最多占任务成本的 9.57%。<code class="font-mono">grep-defs</code> 输给裸 grep；这一行保持诚实。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="code-block p-6 font-mono text-sm">
+                    <div class="text-[#8a8a85]"># 这个月你的智能体重打了什么</div>
+                    <div class="text-[#faf9f5]"><span class="text-[#d97757]">$</span> caveman-blocks scan</div>
+                    <div class="text-[#8a8a85] mt-3"># 规则和 block 索引写进 AGENTS.md</div>
+                    <div class="text-[#faf9f5]"><span class="text-[#d97757]">$</span> caveman-blocks init</div>
+                </div>
+                <div class="cave-card rounded-xl p-6">
+                    <p class="text-sm text-[#b0aea5] leading-relaxed mb-3">
+                        随 caveman 附带八个 block：<code class="font-mono text-[#d97757]">json-peek</code> · <code class="font-mono text-[#d97757]">jsonl-stats</code> · <code class="font-mono text-[#d97757]">test-summary</code> · <code class="font-mono text-[#d97757]">first-error</code> · <code class="font-mono text-[#d97757]">wait-for</code> · <code class="font-mono text-[#d97757]">grep-defs</code> · <code class="font-mono text-[#d97757]">http-json</code> · <code class="font-mono text-[#d97757]">replace-in-file</code>。
+                    </p>
+                    <p class="text-xs text-[#8a8a85]">预发布（v0.1.0-rc.5）。仅 Python，尚无沙箱。脚本内容永不离开你的机器。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="py-24 px-6 bg-[#2d2d2a]/30">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-kicker mb-4">Install</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">一块石头。就这样。</h2>
+                <p class="text-[#8a8a85] text-lg">Mac、Linux、Windows。找到你的智能体和登录信息，展示它要改什么。按回车。</p>
+            </div>
+
+            <div class="cave-card rounded-2xl p-8 md:p-10 mb-8 border-[#d97757]/30">
+                <div class="code-block p-6 font-mono text-base md:text-lg text-[#faf9f5] mb-4">
+                    <span class="text-[#d97757]">$</span> npx @caveman-ai/cli@latest
+                </div>
+                <p class="text-sm text-[#8a8a85]">
+                    需要 Node.js 22.13+。在 4.0 之前装过？请加 <code class="font-mono text-[#faf9f5]">@latest</code>，否则机器上的旧副本会生效。已设置好？<code class="font-mono text-[#faf9f5]">caveman setup</code> 重新打开界面。
+                </p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+                <div class="cave-card rounded-xl p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+                        <div class="flex items-center gap-3 min-w-[220px]">
+                            <span class="text-2xl">🤖</span>
+                            <span class="font-bold">Claude Code 插件</span>
+                        </div>
+                        <div class="flex-1 code-block p-4 font-mono text-xs md:text-sm text-[#b0aea5] overflow-x-auto">
+                            claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#8a8a85] mt-3 lg:pl-[232px]">每个交互会话自动启动，子智能体也生效。</p>
+                </div>
+
+                <div class="cave-card rounded-xl p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+                        <div class="flex items-center gap-3 min-w-[220px]">
+                            <span class="text-2xl">♊</span>
+                            <span class="font-bold">Gemini CLI</span>
+                        </div>
+                        <div class="flex-1 code-block p-4 font-mono text-xs md:text-sm text-[#b0aea5] overflow-x-auto">
+                            gemini extensions install https://github.com/JuliusBrussee/caveman
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cave-card rounded-xl p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+                        <div class="flex items-center gap-3 min-w-[220px]">
+                            <span class="text-2xl">🧰</span>
+                            <span class="font-bold">一次装齐所有智能体</span>
+                        </div>
+                        <div class="flex-1 code-block p-4 font-mono text-xs md:text-sm text-[#b0aea5] overflow-x-auto">
+                            curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v4.2.0/install.sh | bash
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#8a8a85] mt-3 lg:pl-[232px]">外加 Claude Code 状态栏徽章。Windows：<code class="font-mono">irm https://raw.githubusercontent.com/JuliusBrussee/caveman/v4.2.0/install.ps1 | iex</code></p>
+                </div>
+
+                <div class="cave-card rounded-xl p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+                        <div class="flex items-center gap-3 min-w-[220px]">
+                            <span class="text-2xl">🪶</span>
+                            <span class="font-bold">只装技能</span>
+                        </div>
+                        <div class="flex-1 code-block p-4 font-mono text-xs md:text-sm text-[#b0aea5] overflow-x-auto">
+                            npx skills add JuliusBrussee/caveman -g
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#8a8a85] mt-3 lg:pl-[232px]">只要 caveman 的声音，不要代理。支持 Cursor、Windsurf、Cline、Copilot、opencode、Roo、Amp、Goose、Kiro 等 40+。</p>
+                </div>
+            </div>
+
+            <p class="text-center text-[#8a8a85] text-sm">
+                安装坏了？在这个仓库里打开你的智能体，说 <em>"Read INSTALL.md, install caveman for me."</em> 智能体自己修大脑。
+            </p>
+        </div>
+    </section>
+
+    <!-- Commands -->
+    <section id="commands" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-kicker mb-4">Commands</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">终端与智能体</h2>
+                <p class="text-[#8a8a85] text-lg">一个 CLI，一套命令。哪块石头不对就关哪块。</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="cave-card rounded-2xl p-6 md:p-8">
+                    <h3 class="text-xl font-bold mb-5">终端</h3>
+                    <div class="code-block p-5 font-mono text-xs md:text-sm space-y-2 overflow-x-auto">
+                        <div><span class="text-[#d97757]">caveman claude</span> <span class="text-[#8a8a85]"># 在 caveman 上启动 codex · gemini · opencode · aider · kilo · qwen · hermes · pi</span></div>
+                        <div><span class="text-[#d97757]">caveman status</span> <span class="text-[#8a8a85]"># 开着什么、覆盖谁、下一步</span></div>
+                        <div><span class="text-[#d97757]">caveman on browse</span> <span class="text-[#8a8a85]"># 开关某块石头</span></div>
+                        <div><span class="text-[#d97757]">caveman login</span> <span class="text-[#8a8a85]"># 免费账户，开启 Auto</span></div>
+                        <div><span class="text-[#d97757]">caveman learn</span> <span class="text-[#8a8a85]"># 你的 token 去了哪里</span></div>
+                        <div><span class="text-[#d97757]">caveman trial -- claude</span> <span class="text-[#8a8a85]"># 在你自己的工作上来一次真实 A/B</span></div>
+                        <div><span class="text-[#d97757]">caveman shrink -- pnpm test</span> <span class="text-[#8a8a85]"># 压缩嘈杂命令输出</span></div>
+                        <div><span class="text-[#d97757]">caveman stats</span> <span class="text-[#8a8a85]"># 你的 token 历史</span></div>
+                        <div><span class="text-[#d97757]">caveman doctor</span> <span class="text-[#8a8a85]"># 一行一个问题，附带修复</span></div>
+                    </div>
+                </div>
+
+                <div class="cave-card rounded-2xl p-6 md:p-8 overflow-x-auto">
+                    <h3 class="text-xl font-bold mb-5">智能体里</h3>
+                    <table class="data-table min-w-[420px] text-sm">
+                        <tbody>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">/caveman · /ultracave · /megacave</td>
+                                <td class="text-[#b0aea5]">声音、咕哝、文言文。<code class="font-mono">/caveman status</code> 看模式，<code class="font-mono">/caveman off</code> 停止</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">/caveman-commit</td>
+                                <td class="text-[#b0aea5]">单行 Conventional Commit</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">/caveman-review</td>
+                                <td class="text-[#b0aea5]">一行一个发现：<code class="font-mono">L42: 🔴 null deref. Guard it.</code></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">/caveman-compress &lt;file&gt;</td>
+                                <td class="text-[#b0aea5]">缩小记忆文件并备份原始文件</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">/caveman-stats</td>
+                                <td class="text-[#b0aea5]">这个会话的真实 token 用量</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">/caveman-help</td>
+                                <td class="text-[#b0aea5]">所有模式和命令，一屏搞定</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">cavecrew</td>
+                                <td class="text-[#b0aea5]">负责查找、编辑、审查代码的子智能体，用 caveman 汇报</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-[#d97757] whitespace-nowrap">investigate-first 等</td>
+                                <td class="text-[#b0aea5]">写更少代码的工作模式：lean-build · surgical-patch · safe-refactor · migration · verify-and-stop</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof -->
+    <section id="proof" class="py-24 px-6 bg-[#2d2d2a]/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-kicker mb-4">Proof</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">证据</h2>
+                <p class="text-[#8a8a85] text-lg">先看外部实验室。我们自己的结果附在每块石头里。没有向上取整。</p>
+            </div>
+
+            <div class="cave-card rounded-2xl p-6 md:p-8 overflow-x-auto mb-8">
+                <table class="data-table min-w-[720px]">
+                    <thead>
+                        <tr>
+                            <th>谁</th>
+                            <th>设置</th>
+                            <th>结果</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr>
+                            <td class="font-bold">Adobe Research<br><span class="text-xs text-[#8a8a85]">CAVEWOMAN 论文</span></td>
+                            <td class="text-[#b0aea5]">Caveman 风格输出，八个模型，五个数据集</td>
+                            <td class="text-[#d97757] font-bold">每个模型成本降低 1.4 到 2.4×，最高 3×</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Elastic<br><span class="text-xs text-[#8a8a85]">Elasticsearch Labs</span></td>
+                            <td class="text-[#b0aea5]">为 Elasticsearch 重制的 caveman 模式，八个实时 MCP 场景</td>
+                            <td class="text-[#d97757] font-bold">响应 token 减少 63.6%。"零信息损失。"</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">JetBrains</td>
+                            <td class="text-[#b0aea5]">86 个真实编码任务，配对 A/B</td>
+                            <td class="text-[#d97757] font-bold">无可测量的质量损失（p = 0.82）。输出 token 减少 8.5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="text-[#8a8a85] text-sm max-w-3xl mx-auto text-center leading-relaxed">
+                两个发现塑造了 caveman。Adobe：把<em>你的</em>提示词 caveman 化会让回答变差，所以 caveman 从不碰你的提示词。JetBrains：智能体会话大部分是代码和工具调用，声音不会碰它们。所以 caveman 长出新的石头，缩小智能体<em>读到</em>的东西和它<em>运行</em>的东西。
+            </p>
+        </div>
+    </section>
+
+    <!-- Cloud -->
+    <section id="cloud" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <div class="section-kicker mb-4">Caveman Cloud</div>
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">给你构建的智能体</h2>
+                <p class="text-[#8a8a85] text-lg">上面的一切都是给你用的编码智能体。Cloud 是给你发布的智能体用的。</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                <div class="cave-card rounded-xl p-6">
+                    <h3 class="font-bold mb-2">可观测性</h3>
+                    <p class="text-sm text-[#8a8a85]">每次运行追踪到工作内容及其成本。从仓库、密钥、已有日志或 OpenTelemetry 自动设置。</p>
+                </div>
+                <div class="cave-card rounded-xl p-6">
+                    <h3 class="font-bold mb-2">评估</h3>
+                    <p class="text-sm text-[#8a8a85]">在你自己的任务上，从真实流量中给答案质量打分。</p>
+                </div>
+                <div class="cave-card rounded-xl p-6">
+                    <h3 class="font-bold mb-2">Autopilot</h3>
+                    <p class="text-sm text-[#8a8a85]">提出更便宜的改动，在录制的工作上测试，评估说答案一样好才发布。你批准 PR。</p>
+                </div>
+                <div class="cave-card rounded-xl p-6">
+                    <h3 class="font-bold mb-2">证明</h3>
+                    <p class="text-sm text-[#8a8a85]">每个数字都说明是实测、推断还是验证。节省只有真实流量显示后才算数。</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://app.caveman.so/signup" target="_blank" rel="noopener" class="px-6 py-3 bg-[#d97757] hover:bg-[#c06646] text-white font-medium rounded-lg transition-all duration-300">
+                    免费注册
+                </a>
+                <a href="https://caveman.so/demo" target="_blank" rel="noopener" class="px-6 py-3 border border-[#4a4a46] hover:border-[#d97757] text-[#b0aea5] hover:text-white font-medium rounded-lg transition-all duration-300">
+                    试用演示
+                </a>
+                <a href="https://docs.caveman.so" target="_blank" rel="noopener" class="px-6 py-3 border border-[#4a4a46] hover:border-[#d97757] text-[#b0aea5] hover:text-white font-medium rounded-lg transition-all duration-300">
+                    文档
+                </a>
+            </div>
         </div>
     </section>
 
@@ -591,12 +938,17 @@
                 开始节省 Token
             </h2>
             <p class="text-xl text-[#8a8a85] mb-8">
-                如果 caveman 为你节省了大量 token、大量金钱 — 请留下大量星星。⭐
+                Caveman 帮你省 token。点星不花钱。公平交易。🪨
             </p>
-            <a href="https://github.com/JuliusBrussee/caveman" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 bg-[#d97757] hover:bg-[#c06646] text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105">
-                <span>⭐</span>
-                <span>给项目点星</span>
-            </a>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#install" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#d97757] hover:bg-[#c06646] text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105">
+                    安装 caveman
+                </a>
+                <a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-[#4a4a46] hover:border-[#d97757] text-[#b0aea5] hover:text-white font-medium rounded-lg transition-all duration-300">
+                    <span>⭐</span>
+                    <span>给项目点星</span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -607,19 +959,23 @@
                 <div class="flex items-center gap-3">
                     <span class="text-2xl">🪨</span>
                     <span class="font-bold">caveman</span>
+                    <span class="text-xs text-[#8a8a85]">中文版</span>
                 </div>
-                <p class="text-[#8a8a85] text-sm">
-                    MIT — 像开阔平原上的大量猛犸象一样自由。
+                <p class="text-[#8a8a85] text-sm text-center">
+                    Apache-2.0 — 自由如开阔平原上的猛犸象。"Caveman" 与石头标志是 Julius Brussee 的商标。
                 </p>
-                <div class="flex items-center gap-6">
-                    <a href="https://github.com/JuliusBrussee/caveman" target="_blank" class="text-[#8a8a85] hover:text-[#d97757] transition-colors">
+                <div class="flex items-center gap-6 text-sm">
+                    <a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener" class="text-[#8a8a85] hover:text-[#d97757] transition-colors">
                         GitHub
                     </a>
-                    <a href="https://github.com/JuliusBrussee/cavekit" target="_blank" class="text-[#8a8a85] hover:text-[#d97757] transition-colors">
-                        Cavekit
+                    <a href="https://github.com/bbylw/caveman-cn" target="_blank" rel="noopener" class="text-[#8a8a85] hover:text-[#d97757] transition-colors">
+                        汉化仓库
                     </a>
                 </div>
             </div>
+            <p class="text-center text-xs text-[#4a4a46] mt-8">
+                汉化自 <a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener" class="hover:text-[#8a8a85] underline">JuliusBrussee/caveman</a> v4.2.0。所有数字与上游一致。
+            </p>
         </div>
     </footer>
 
@@ -627,9 +983,9 @@
         // Smooth scroll for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
+                    e.preventDefault();
                     target.scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
@@ -638,32 +994,12 @@
             });
         });
 
-        // Animate progress bars on scroll
-        const observerOptions = {
-            threshold: 0.5
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.width = entry.target.dataset.width || entry.target.style.width;
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.progress-fill').forEach(bar => {
-            const width = bar.style.width;
-            bar.style.width = '0%';
-            bar.dataset.width = width;
-            observer.observe(bar);
-        });
-
         // Add subtle parallax effect to stone patterns
         document.addEventListener('mousemove', (e) => {
             const patterns = document.querySelectorAll('.stone-pattern');
             const x = e.clientX / window.innerWidth;
             const y = e.clientY / window.innerHeight;
-            
+
             patterns.forEach((pattern, index) => {
                 const speed = (index + 1) * 20;
                 pattern.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
