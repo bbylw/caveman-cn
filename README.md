@@ -351,6 +351,24 @@ caveman doctor                # 一行一个问题，附带修复方法
 
 完整列表，以及如何删除已发送的遥测：[SECURITY.md](https://github.com/JuliusBrussee/caveman/blob/main/SECURITY.md)。
 
+## 本地开发
+
+站点使用 [Vite+](https://viteplus.dev/) 1.8.0 与 [Bun](https://bun.sh/) 构建：落地页 `index.html`，文档站 `docs.html`。
+
+```bash
+bun install        # 安装依赖
+bun run dev        # 本地开发（vp dev）
+bun run build      # 生产构建到 dist/（vp build）
+bun run preview    # 预览生产构建
+bun run check      # 格式、Lint、类型检查（vp check）
+```
+
+文档内容同步自 [docs.caveman.so/caveman](https://docs.caveman.so/caveman)，页面正文保留官方英文原文，导航与界面已汉化：
+
+```bash
+bun run sync:docs  # 重新抓取官方 25 个文档页并生成 src/docs/manifest.ts
+```
+
 ## 许可证
 
 [Apache-2.0](LICENSE)，整个仓库。阅读它、fork 它、发布它、托管它。自由如开阔平原上的猛犸象。旧版本和第三方声明：[LICENSING.md](https://github.com/JuliusBrussee/caveman/blob/main/LICENSING.md)。"Caveman" 和石头标志是 Julius Brussee 的商标。
