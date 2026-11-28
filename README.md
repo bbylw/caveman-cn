@@ -19,7 +19,7 @@
 
 ---
 
-<p align="center">🪨</p>
+<img src="https://raw.githubusercontent.com/JuliusBrussee/caveman/main/docs/assets/caveman-logo-banner.png" alt="Caveman" width="720">
 
 # why many token when few do trick
 
@@ -53,7 +53,7 @@
 <table>
 <tr>
 <th width="50%">普通智能体 · 63 token</th>
-<th width="50%">🪨 Caveman 智能体 · 20 token</th>
+<th width="50%"><img src="https://raw.githubusercontent.com/JuliusBrussee/caveman/main/docs/assets/dancing-rock.svg" width="18" height="18" alt=""> Caveman 智能体 · 20 token</th>
 </tr>
 <tr>
 <td valign="top">
@@ -268,6 +268,10 @@ caveman-blocks init    # 规则和 block 索引写进这个仓库的 AGENTS.md
 | `/caveman-compress <file>` | 缩小 `CLAUDE.md` 之类的记忆文件，保留备份 | 五个文件合计 **4,138 token 而非 6,198**，每个减少 22.8% 到 49.1%，所有标题、代码块、路径完好。[基准](https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman-compress/README.md#benchmarks) |
 | 中间件 | 在你已有的 Vercel AI SDK、LangChain、OpenAI 或 Anthropic 调用里做同样的压缩。[TypeScript](https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/typescript/README.md) · [Python](https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/python/README.md) · [每个框架](https://docs.caveman.so/caveman/middleware) · [团队用一个容器](https://github.com/JuliusBrussee/caveman/blob/main/docs/technical/deploy.md) | 暂无 |
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/JuliusBrussee/caveman/main/docs/assets/learn-report.png" alt="Caveman Learn 报告：左侧是摘要和节省卡片；右侧是 token 去处排名（展开一个修复项）和会话填充程度图表" width="900">
+</p>
+
 ## 命令
 
 在终端里：
@@ -318,6 +322,8 @@ caveman doctor                # 一行一个问题，附带修复方法
 
 ## 在野外
 
+<a href="https://www.youtube.com/watch?v=L29q2LRiMRc"><img src="https://img.youtube.com/vi/L29q2LRiMRc/hqdefault.jpg" alt="ThePrimeagen 反应 Caveman：这不可能真的有用" width="340" align="right"></a>
+
 **ThePrimeagen**：*"这不可能真的有用。"* [观看](https://www.youtube.com/watch?v=L29q2LRiMRc)
 
 **Adobe Research**：[CAVEWOMAN](https://arxiv.org/abs/2606.24083)，arXiv，2026 年 6 月
@@ -332,7 +338,9 @@ caveman doctor                # 一行一个问题，附带修复方法
 
 2026 年 4 月作为一个玩笑开始。现在超过 100,000 颗星。玩笑变认真了。声音没有。
 
-[![Star History Chart](https://api.star-history.com/svg?repos=JuliusBrussee/caveman&type=Date)](https://star-history.com/#JuliusBrussee/caveman&Date)
+<br clear="right">
+
+[![Star History Chart](https://raw.githubusercontent.com/JuliusBrussee/caveman/main/docs/assets/star-history.png)](https://star-history.com/#JuliusBrussee/caveman&Date)
 
 ## 隐私
 
