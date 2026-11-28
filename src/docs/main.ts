@@ -1,11 +1,17 @@
 import { marked } from "marked";
 import { pages, syncedAt, type DocPage } from "./manifest";
+import { zhTitles } from "./zh";
 import "./docs.css";
 
 const ORIGIN = "https://docs.caveman.so";
 const SOURCE_URL = `${ORIGIN}/caveman`;
 
 const loaders = import.meta.glob("./content/*.md", {
+  query: "?raw",
+  import: "default",
+}) as Record<string, () => Promise<string>>;
+
+const zhLoaders = import.meta.glob("./content-zh/*.md", {
   query: "?raw",
   import: "default",
 }) as Record<string, () => Promise<string>>;
@@ -42,7 +48,7 @@ app.innerHTML = `
         <nav id="nav"></nav>
         <div class="sidebar-foot">
           同步自 <a href="${SOURCE_URL}" target="_blank" rel="noopener">docs.caveman.so/caveman</a><br>
-          正文为英文原文 · ${syncedAt}
+          正文为简体中文译文 · ${syncedAt}
         </div>
       </aside>
       <div class="content-wrap">
@@ -72,6 +78,10 @@ function groupLabel(group: string) {
   return GROUP_LABELS[group] ?? group;
 }
 
+function pageTitle(page: DocPage) {
+  return zhTitles[page.file] ?? page.title;
+}
+
 function pageHref(page: DocPage) {
   return page.slug ? `#/${page.slug}` : "#/";
 }
@@ -83,7 +93,7 @@ function currentSlug() {
 
 function matches(page: DocPage, query: string) {
   const haystack =
-    `${page.title} ${page.description} ${page.slug} ${groupLabel(page.group)}`.toLowerCase();
+    `${pageTitle(page)} ${page.title} ${page.description} ${page.slug} ${groupLabel(page.group)}`.toLowerCase();
   return haystack.includes(query);
 }
 
@@ -102,7 +112,7 @@ function renderNav(query = "") {
     const links = items
       .map((page) => {
         const active = page.slug === activeSlug ? " active" : "";
-        return `<a class="nav-item${active}" href="${pageHref(page)}">${escapeHtml(page.title)}</a>`;
+        return `<a class="nav-item${active}" href="${pageHref(page)}">${escapeHtml(pageTitle(page))}</a>`;
       })
       .join("");
 
@@ -205,7 +215,7 @@ function decorateArticle(page: DocPage) {
 
   const notice = document.createElement("div");
   notice.className = "notice";
-  notice.innerHTML = `<span>正文为官方英文原文，导航已汉化。</span><a href="${SOURCE_URL}${page.slug ? `/${page.slug}` : ""}" target="_blank" rel="noopener">查看原文 ↗</a>`;
+  notice.innerHTML = `<span>本文为官方英文文档的中文译文。</span><a href="${SOURCE_URL}${page.slug ? `/${page.slug}` : ""}" target="_blank" rel="noopener">阅读英文原文 ↗</a>`;
   article.prepend(notice);
 }
 
@@ -220,12 +230,12 @@ function renderPager(page: DocPage) {
   pager.innerHTML = `
     ${
       previous
-        ? `<a href="${pageHref(previous)}"><span class="dir">← 上一页</span><span class="name">${escapeHtml(previous.title)}</span></a>`
+        ? `<a href="${pageHref(previous)}"><span class="dir">← 上一页</span><span class="name">${escapeHtml(pageTitle(previous))}</span></a>`
         : "<span></span>"
     }
     ${
       next
-        ? `<a class="next" href="${pageHref(next)}"><span class="dir">下一页 →</span><span class="name">${escapeHtml(next.title)}</span></a>`
+        ? `<a class="next" href="${pageHref(next)}"><span class="dir">下一页 →</span><span class="name">${escapeHtml(pageTitle(next))}</span></a>`
         : "<span></span>"
     }
   `;
@@ -252,9 +262,9 @@ async function renderRoute() {
   activeSlug = page.slug;
   renderNav(searchInput.value);
   article.innerHTML = '<p class="empty">加载中…</p>';
-  document.title = `${page.title} · Caveman 文档`;
+  document.title = `${pageTitle(page)} · Caveman 文档`;
 
-  const load = loaders[`./content/${page.file}.md`];
+  const load = zhLoaders[`./content-zh/${page.file}.md`] ?? loaders[`./content/${page.file}.md`];
   if (!load) {
     article.innerHTML = `<p class="empty">缺少内容文件：${escapeHtml(page.file)}.md</p>`;
     return;

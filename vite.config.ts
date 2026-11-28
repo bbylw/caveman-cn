@@ -1,12 +1,12 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  // Synced docs and the translated README keep their upstream formatting.
+  // Synced docs, their translations and the translated README keep their upstream formatting.
   fmt: {
-    ignorePatterns: ["src/docs/content/**", "README.md", "LICENSE"],
+    ignorePatterns: ["src/docs/content/**", "src/docs/content-zh/**", "README.md", "LICENSE"],
   },
   lint: {
-    ignorePatterns: ["src/docs/content/**", "dist/**"],
+    ignorePatterns: ["src/docs/content/**", "src/docs/content-zh/**", "dist/**"],
   },
   build: {
     rollupOptions: {
