@@ -36,7 +36,6 @@ app.innerHTML = `
       <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="sidebar">目录</button>
       <nav class="toplinks">
         <a href="index.html">落地页</a>
-        <a href="https://github.com/bbylw/caveman-cn" target="_blank" rel="noopener">汉化仓库</a>
         <a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener">上游 GitHub</a>
       </nav>
     </header>
@@ -161,7 +160,7 @@ function renderToc() {
   });
 }
 
-function decorateArticle(page: DocPage) {
+function decorateArticle() {
   for (const anchor of article.querySelectorAll<HTMLAnchorElement>("a")) {
     const href = anchor.getAttribute("href");
     if (!href) continue;
@@ -212,11 +211,6 @@ function decorateArticle(page: DocPage) {
     });
     pre.append(button);
   }
-
-  const notice = document.createElement("div");
-  notice.className = "notice";
-  notice.innerHTML = `<span>本文为官方英文文档的中文译文。</span><a href="${SOURCE_URL}${page.slug ? `/${page.slug}` : ""}" target="_blank" rel="noopener">阅读英文原文 ↗</a>`;
-  article.prepend(notice);
 }
 
 function renderPager(page: DocPage) {
@@ -274,7 +268,7 @@ async function renderRoute() {
   if (token !== renderToken) return;
 
   article.innerHTML = marked.parse(markdown, { async: false }) as string;
-  decorateArticle(page);
+  decorateArticle();
   renderToc();
   renderPager(page);
 
